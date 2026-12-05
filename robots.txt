@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jagdish1992max.github.io/AI-Creator-Lab-2/sitemap.xml
