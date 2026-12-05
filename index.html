@@ -694,12 +694,18 @@
           digestEmail: '',
           digestTrack: 'AI Creators',
           digestSubscribed: false,
+          digestSending: false,
+          digestError: '',
           joinedChannels: {},
           formName: '',
           formEmail: '',
           formMessage: '',
           formSubmitted: false,
+          formSending: false,
+          formError: '',
         };
+
+        const FORMSUBMIT_URL = 'https://formsubmit.co/ajax/' + CONTACT_EMAIL;
 
         function esc(str) {
           return String(str)
@@ -1338,7 +1344,8 @@
                 const act = state.digestTrack === t;
                 return '<button type="button" data-dtrack="' + esc(t) + '" class="dtrack-btn rounded-full px-3 py-1 text-[12px] cursor-pointer border ' + (act ? 'bg-black text-white border-black' : 'bg-white text-black border-black/15 hover:border-black') + '">' + esc(t) + '</button>';
               }).join('') + '</div>' +
-              '<button type="submit" class="mt-1 rounded-full bg-black text-white px-5 py-2 text-[14px] border-0 cursor-pointer hover:opacity-85">Join free digest</button></form>';
+              (state.digestError ? '<p class="text-[12.5px] text-red-700 m-0">' + esc(state.digestError) + '</p>' : '') +
+              '<button type="submit" ' + (state.digestSending ? 'disabled' : '') + ' class="mt-1 rounded-full bg-black text-white px-5 py-2 text-[14px] border-0 cursor-pointer hover:opacity-85 disabled:opacity-50">' + (state.digestSending ? 'Joining...' : 'Join free digest') + '</button></form>';
 
           const channels = [
             { id: 'whatsapp-circle', title: 'WhatsApp Creator Broadcast', desc: 'Instant alerts for new Hinglish AI tools & prompt drops' },
@@ -1370,11 +1377,35 @@
             });
             df.addEventListener('submit', function (e) {
               e.preventDefault();
+              if (state.digestSending) return;
               state.digestName = document.getElementById('dg-name').value.trim();
               state.digestEmail = document.getElementById('dg-email').value.trim();
               if (!state.digestName || !state.digestEmail) return;
-              state.digestSubscribed = true;
+              state.digestSending = true;
+              state.digestError = '';
               renderCommunity();
+              fetch(FORMSUBMIT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({
+                  name: state.digestName,
+                  email: state.digestEmail,
+                  track: state.digestTrack,
+                  _subject: 'AI Creator Lab — New Digest Subscriber (' + state.digestTrack + ')',
+                  _captcha: 'false',
+                }),
+              })
+                .then(function (res) {
+                  if (!res.ok) throw new Error('Request failed');
+                  state.digestSending = false;
+                  state.digestSubscribed = true;
+                  renderCommunity();
+                })
+                .catch(function () {
+                  state.digestSending = false;
+                  state.digestError = 'Could not send right now. Please try again or email ' + CONTACT_EMAIL + '.';
+                  renderCommunity();
+                });
             });
           }
           drawerBody.querySelectorAll('.ch-join-btn').forEach(function (b) {
@@ -1393,10 +1424,11 @@
           const bodyHtml = state.formSubmitted
             ? '<div class="rounded-2xl border border-black/15 bg-black/[0.03] p-5"><p class="font-heading text-[18px] mb-1">Message received.</p><p class="text-[14px] text-black/70 mb-4">Thanks, ' + esc(state.formName) + '. We\'ll follow up at ' + esc(state.formEmail) + '.</p><button id="contact-reset-btn" type="button" class="inline-flex items-center justify-center bg-black text-white rounded-full text-[14px] px-4 py-1.5 border-0 cursor-pointer">Send another note</button></div>'
             : '<form id="contact-form" class="flex flex-col gap-4">' +
-              '<div><label for="acl-name" class="block text-[13px] text-black/70 mb-1">Your name</label><input id="acl-name" type="text" required placeholder="JD Butiya" class="w-full rounded-xl border border-black/15 bg-white px-3.5 py-2.5 text-[15px] text-black focus:outline-none focus:border-black" /></div>' +
-              '<div><label for="acl-email" class="block text-[13px] text-black/70 mb-1">Email</label><input id="acl-email" type="email" required placeholder="you@domain.com" class="w-full rounded-xl border border-black/15 bg-white px-3.5 py-2.5 text-[15px] text-black focus:outline-none focus:border-black" /></div>' +
-              '<div><label for="acl-msg" class="block text-[13px] text-black/70 mb-1">Message</label><textarea id="acl-msg" rows="4" required placeholder="' + esc(ph) + '" class="w-full rounded-xl border border-black/15 bg-white px-3.5 py-2.5 text-[15px] text-black focus:outline-none focus:border-black resize-none"></textarea></div>' +
-              '<button type="submit" class="mt-1 inline-flex items-center justify-center bg-black text-white rounded-full text-[15px] px-5 py-2.5 hover:opacity-85 border-0 cursor-pointer">Send message</button></form>';
+              '<div><label for="acl-name" class="block text-[13px] text-black/70 mb-1">Your name</label><input id="acl-name" type="text" required value="' + esc(state.formName) + '" placeholder="JD Butiya" class="w-full rounded-xl border border-black/15 bg-white px-3.5 py-2.5 text-[15px] text-black focus:outline-none focus:border-black" /></div>' +
+              '<div><label for="acl-email" class="block text-[13px] text-black/70 mb-1">Email</label><input id="acl-email" type="email" required value="' + esc(state.formEmail) + '" placeholder="you@domain.com" class="w-full rounded-xl border border-black/15 bg-white px-3.5 py-2.5 text-[15px] text-black focus:outline-none focus:border-black" /></div>' +
+              '<div><label for="acl-msg" class="block text-[13px] text-black/70 mb-1">Message</label><textarea id="acl-msg" rows="4" required placeholder="' + esc(ph) + '" class="w-full rounded-xl border border-black/15 bg-white px-3.5 py-2.5 text-[15px] text-black focus:outline-none focus:border-black resize-none">' + esc(state.formMessage) + '</textarea></div>' +
+              (state.formError ? '<p class="text-[12.5px] text-red-700 m-0">' + esc(state.formError) + '</p>' : '') +
+              '<button type="submit" ' + (state.formSending ? 'disabled' : '') + ' class="mt-1 inline-flex items-center justify-center bg-black text-white rounded-full text-[15px] px-5 py-2.5 hover:opacity-85 border-0 cursor-pointer disabled:opacity-50">' + (state.formSending ? 'Sending...' : 'Send message') + '</button></form>';
 
           drawerBody.innerHTML =
             '<h2 class="font-heading text-[28px] sm:text-[32px] tracking-tight leading-tight mb-3">' + esc(heading) + '</h2>' +
@@ -1406,12 +1438,37 @@
           if (cf) {
             cf.addEventListener('submit', function (e) {
               e.preventDefault();
+              if (state.formSending) return;
               state.formName = document.getElementById('acl-name').value.trim();
               state.formEmail = document.getElementById('acl-email').value.trim();
               state.formMessage = document.getElementById('acl-msg').value.trim();
               if (!state.formName || !state.formEmail || !state.formMessage) return;
-              state.formSubmitted = true;
+              state.formSending = true;
+              state.formError = '';
               renderContact(mode);
+              fetch(FORMSUBMIT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({
+                  name: state.formName,
+                  email: state.formEmail,
+                  message: state.formMessage,
+                  form_type: heading,
+                  _subject: 'AI Creator Lab — ' + heading + ' from ' + state.formName,
+                  _captcha: 'false',
+                }),
+              })
+                .then(function (res) {
+                  if (!res.ok) throw new Error('Request failed');
+                  state.formSending = false;
+                  state.formSubmitted = true;
+                  renderContact(mode);
+                })
+                .catch(function () {
+                  state.formSending = false;
+                  state.formError = 'Could not send right now. Please try again or email ' + CONTACT_EMAIL + '.';
+                  renderContact(mode);
+                });
             });
           }
           const rb = document.getElementById('contact-reset-btn');
