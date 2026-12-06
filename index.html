@@ -14,16 +14,13 @@
     <!-- End Google Analytics & Tag Manager -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI Creator Lab® — 2026 AI Courses, Websites &amp; Features Hub</title>
+    <title>AI Creator Lab® — Free AI Creator Tools &amp; Courses Hub</title>
     <meta
       name="description"
-      content="AI Creator Lab 2026 — Trending AI courses from Google, Anthropic, OpenAI, Microsoft, IBM, MIT & AI Creator Lab originals, top 2026 AI websites directory, and latest AI features."
+      content="AI Creator Lab — Free Interactive Hinglish Prompt Builder, 2026 AI Tool Finder Quiz, plus an organized Courses Hub with Google, Anthropic, OpenAI, Microsoft, IBM, MIT & Hinglish courses."
     />
-    <meta property="og:title" content="AI Creator Lab® — 2026 AI Hub" />
-    <meta
-      property="og:description"
-      content="Trending 2026 AI Courses with provider badges, 2026 AI Websites Directory, GPT-6 / Claude 5.5 / Gemini 4 Features Radar, Prompt Vault & Starter Kits."
-    />
+    <meta property="og:title" content="AI Creator Lab® — AI Tools &amp; Courses Hub" />
+    <meta property="og:description" content="Interactive Prompt Builder, 2026 AI Tool Finder Quiz, and organized AI Courses Hub." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://jagdish1992max.github.io/AI-Creator-Lab-2/" />
     <meta property="og:image" content="https://jagdish1992max.github.io/AI-Creator-Lab-2/og-preview.png" />
@@ -32,23 +29,15 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://jagdish1992max.github.io/AI-Creator-Lab-2/og-preview.png" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link
-      rel="stylesheet"
-      href="https://db.onlinewebfonts.com/c/5ac3fe7c6abd2f62067f266d89671492?family=HelveticaNowDisplay-Medium"
-    />
-    <link
-      rel="stylesheet"
-      href="https://db.onlinewebfonts.com/c/1aa3377e489837a26d019bba501e779d?family=HelveticaNowDisplayW01-Rg"
-    />
+    <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/5ac3fe7c6abd2f62067f266d89671492?family=HelveticaNowDisplay-Medium" />
+    <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/1aa3377e489837a26d019bba501e779d?family=HelveticaNowDisplayW01-Rg" />
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <style>
       :root {
         --font-heading: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Arial, sans-serif;
         --font-body: 'HelveticaNowDisplayW01-Rg', 'Helvetica Neue', Arial, sans-serif;
       }
-      html {
-        scroll-behavior: smooth;
-      }
+      html { scroll-behavior: smooth; }
       html, body {
         margin: 0;
         padding: 0;
@@ -57,30 +46,15 @@
         color: #111;
         overflow-x: hidden;
       }
-      .font-heading {
-        font-family: var(--font-heading);
-      }
-      @keyframes blink {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0; }
-      }
-      .aria-blink-cursor {
-        animation: blink 1s step-end infinite;
-      }
+      .font-heading { font-family: var(--font-heading); }
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+      .aria-blink-cursor { animation: blink 1s step-end infinite; }
       #bg-video {
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        z-index: 0;
-        object-fit: cover;
-        object-position: 70% center;
+        position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0;
+        object-fit: cover; object-position: 70% center;
         transition: filter 0.45s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
       }
-      #bg-video.scrolled {
-        filter: blur(10px) brightness(0.94);
-        transform: scale(1.04);
-      }
+      #bg-video.scrolled { filter: blur(10px) brightness(0.94); transform: scale(1.04); }
       #top-header {
         transition: background-color 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease;
         border-bottom: 1px solid transparent;
@@ -92,69 +66,23 @@
         border-bottom-color: rgba(0, 0, 0, 0.08);
       }
       #scroll-progress {
-        position: fixed;
-        top: 0;
-        left: 0;
-        height: 2.5px;
-        width: 0%;
-        background: #000;
-        z-index: 40;
+        position: fixed; top: 0; left: 0; height: 2.5px; width: 0%; background: #000; z-index: 50;
       }
-      #pills-wrap {
-        opacity: 0;
-        transform: translateY(8px);
-        transition: opacity 0.4s ease, transform 0.4s ease;
-      }
-      #pills-wrap.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      #mobile-overlay {
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.3s ease;
-      }
-      #mobile-overlay.open {
-        opacity: 1;
-        pointer-events: auto;
-      }
-      .pro-card {
-        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
-      }
-      .pro-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.16);
-      }
-      @keyframes marquee {
-        0% { transform: translateX(0); }
-        100% { transform: translateX(-50%); }
-      }
-      .marquee-track {
-        display: flex;
-        width: max-content;
-        animation: marquee 28s linear infinite;
-      }
-      .marquee-track:hover {
-        animation-play-state: paused;
-      }
+      #pills-wrap { opacity: 0; transform: translateY(8px); transition: opacity 0.4s ease, transform 0.4s ease; }
+      #pills-wrap.visible { opacity: 1; transform: translateY(0); }
+      #mobile-overlay { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+      #mobile-overlay.open { opacity: 1; pointer-events: auto; }
+      .pro-card { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease; }
+      .pro-card:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -16px rgba(0,0,0,0.14); }
     </style>
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KFMQ5748" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
 
     <div id="scroll-progress" aria-hidden="true"></div>
 
     <!-- BACKGROUND VIDEO -->
-    <video
-      id="bg-video"
-      src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260530_042513_df96a13b-6155-4f6e-8b93-c9dee66fba08.mp4"
-      muted
-      playsinline
-      preload="auto"
-      aria-hidden="true"
-    ></video>
+    <video id="bg-video" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260530_042513_df96a13b-6155-4f6e-8b93-c9dee66fba08.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
 
     <!-- NAVBAR -->
     <header id="top-header" class="fixed top-0 left-0 right-0 z-20 w-full px-5 sm:px-8 py-4 flex items-center justify-between">
@@ -163,17 +91,15 @@
         <span class="text-[24px] sm:text-[28px] leading-none select-none" aria-hidden="true">&#10035;&#65038;</span>
       </a>
 
-      <nav aria-label="Primary navigation" class="hidden md:flex items-center text-[18px] lg:text-[20px] text-black">
-        <a href="#courses-section" class="no-underline text-black hover:opacity-60 transition-opacity">Courses</a><span class="select-none whitespace-pre">, </span>
-        <a href="#features-section" class="no-underline text-black hover:opacity-60 transition-opacity">2026 Features</a><span class="select-none whitespace-pre">, </span>
-        <a href="#websites-section" class="no-underline text-black hover:opacity-60 transition-opacity">AI Websites</a><span class="select-none whitespace-pre">, </span>
-        <a href="#prompts-section" class="no-underline text-black hover:opacity-60 transition-opacity">Prompts &amp; Kits</a>
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-5 text-[18px] text-black">
+        <a href="#prompt-builder" class="no-underline text-black hover:opacity-60 transition-opacity">Prompt Builder</a>
+        <a href="#tool-finder" class="no-underline text-black hover:opacity-60 transition-opacity">Tool Finder Quiz</a>
+        <button type="button" data-open-hub="courses" class="hub-trigger inline-flex items-center gap-1.5 rounded-full bg-black text-white px-4 py-1.5 text-[14px] border-0 cursor-pointer hover:opacity-85 transition-opacity">
+          <span>Courses Folder</span>
+          <span class="text-white/65 text-[12px]">(10)</span>
+        </button>
+        <a href="#contact-section" class="text-[18px] text-black underline underline-offset-2 hover:opacity-60 transition-opacity">Get in touch</a>
       </nav>
-
-      <div class="hidden md:flex items-center gap-4">
-        <button type="button" id="nav-aria-btn" class="rounded-full bg-black text-white px-4 py-1.5 text-[14px] border-0 cursor-pointer hover:opacity-85 transition-opacity">Ask A.R.I.A</button>
-        <a href="#contact-section" class="text-[18px] lg:text-[20px] text-black underline underline-offset-2 hover:opacity-60 transition-opacity">Get in touch</a>
-      </div>
 
       <button id="hamburger-btn" type="button" aria-label="Open menu" aria-expanded="false" class="md:hidden flex flex-col justify-center items-center gap-[5px] p-1 bg-transparent border-0 cursor-pointer">
         <span id="bar-1" class="block w-6 h-[2px] bg-black transition-all duration-300"></span>
@@ -182,24 +108,17 @@
       </button>
     </header>
 
-    <!-- MOBILE MENU -->
+    <!-- MOBILE OVERLAY -->
     <div id="mobile-overlay" class="fixed inset-0 z-[19] bg-white/95 backdrop-blur-md flex flex-col justify-center items-start px-8 gap-6 md:hidden" aria-hidden="true">
-      <a href="#courses-section" class="mob-link text-[30px] font-heading text-black no-underline">Courses (2026)</a>
-      <a href="#features-section" class="mob-link text-[30px] font-heading text-black no-underline">2026 AI Features</a>
-      <a href="#websites-section" class="mob-link text-[30px] font-heading text-black no-underline">AI Websites</a>
-      <a href="#prompts-section" class="mob-link text-[30px] font-heading text-black no-underline">Prompts &amp; Kits</a>
-      <button type="button" id="mob-aria-btn" class="text-[30px] font-heading text-black bg-transparent border-0 p-0 text-left cursor-pointer">Ask A.R.I.A</button>
-      <a href="#contact-section" class="mob-link text-[30px] font-heading text-black underline underline-offset-4">Get in touch</a>
+      <a href="#prompt-builder" class="mob-link text-[28px] font-heading text-black no-underline">Prompt Builder</a>
+      <a href="#tool-finder" class="mob-link text-[28px] font-heading text-black no-underline">AI Tool Finder Quiz</a>
+      <button type="button" data-open-hub="courses" class="hub-trigger text-[28px] font-heading text-black bg-transparent border-0 p-0 text-left cursor-pointer">Courses Folder (All 10)</button>
+      <a href="#contact-section" class="mob-link text-[28px] font-heading text-black underline underline-offset-4">Get in touch</a>
     </div>
 
     <!-- HERO SECTION -->
     <section id="top" class="relative z-[1] h-screen flex flex-col justify-end pb-14 md:justify-center md:pb-0 px-5 sm:px-8 md:px-10 overflow-hidden">
       <div class="max-w-2xl relative z-10">
-        <div class="inline-flex items-center gap-2 rounded-full bg-white/85 backdrop-blur-sm border border-black/10 px-3.5 py-1 text-[11.5px] uppercase tracking-[0.14em] text-black mb-5">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-          <span>2026 Edition &middot; Verified Courses, AI Sites &amp; Features</span>
-        </div>
-
         <div class="pointer-events-none select-none mb-4 sm:mb-5" style="font-size: clamp(18px, 3.8vw, 25px); line-height: 1.3; filter: blur(3.5px); color: #000;">
           Hey there, meet A.R.I.A,<br />
           AI Creator Lab's Adaptive Response Interface Agent
@@ -211,10 +130,9 @@
 
         <div id="pills-wrap">
           <div class="flex flex-wrap gap-y-1">
-            <a href="#courses-section" class="no-underline inline-flex items-center justify-center bg-black text-white border border-black rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.35em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:opacity-85 transition-opacity">Explore 2026 Courses &darr;</a>
-            <a href="#websites-section" class="no-underline inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.35em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-black hover:text-white transition-colors">Trending AI Websites</a>
-            <a href="#features-section" class="no-underline inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.35em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-black hover:text-white transition-colors">New 2026 Features</a>
-            <button type="button" id="hero-aria-btn" class="inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.35em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-black hover:text-white transition-colors cursor-pointer">Ask A.R.I.A</button>
+            <a href="#prompt-builder" class="no-underline inline-flex items-center justify-center bg-black text-white border border-black rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.35em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:opacity-85">Try Prompt Builder &darr;</a>
+            <a href="#tool-finder" class="no-underline inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.35em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-black hover:text-white transition-colors">AI Tool Finder Quiz</a>
+            <button type="button" data-open-hub="courses" class="hub-trigger inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.35em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-black hover:text-white transition-colors cursor-pointer">Open Courses Folder &rarr;</button>
             <button id="copy-email-pill" type="button" class="inline-flex items-center justify-center gap-2 text-white bg-transparent border border-white rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.35em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-white hover:text-black transition-colors cursor-pointer">
               <span id="copy-email-label">Reach us: <span class="underline underline-offset-1">Jdbutiya@gmail.com</span></span>
             </button>
@@ -223,179 +141,148 @@
       </div>
     </section>
 
-    <!-- MAIN CONTENT PORTAL -->
+    <!-- MAIN FRONT PAGE: INTERACTIVE CREATOR TOOLS (OUTSIDE) + ORGANIZED COURSES FOLDER -->
     <main class="relative z-[2] bg-[#f4f3ef]/95 backdrop-blur-xl border-t border-black/10">
-      <!-- MARQUEE -->
-      <div class="py-4 bg-black text-white overflow-hidden select-none border-b border-white/10">
-        <div class="marquee-track text-[12.5px] sm:text-[14px] uppercase tracking-[0.15em]">
-          <span class="px-6">GPT-6 &amp; ChatGPT Work &#10035;&#65038;</span>
-          <span class="px-6 text-white/65">Gemini 4 &amp; Spark</span>
-          <span class="px-6">Claude 5.5 &amp; Cowork &#10035;&#65038;</span>
-          <span class="px-6 text-white/65">Google Antigravity &amp; Flow</span>
-          <span class="px-6">Lovable &amp; Vercel v0 &#10035;&#65038;</span>
-          <span class="px-6 text-white/65">Free Google, MIT, IBM &amp; Microsoft Courses</span>
-          <span class="px-6">GPT-6 &amp; ChatGPT Work &#10035;&#65038;</span>
-          <span class="px-6 text-white/65">Gemini 4 &amp; Spark</span>
-          <span class="px-6">Claude 5.5 &amp; Cowork &#10035;&#65038;</span>
-          <span class="px-6 text-white/65">Google Antigravity &amp; Flow</span>
-          <span class="px-6">Lovable &amp; Vercel v0 &#10035;&#65038;</span>
-          <span class="px-6 text-white/65">Free Google, MIT, IBM &amp; Microsoft Courses</span>
-        </div>
-      </div>
-
-      <!-- SECTION 1: TRENDING 2026 AI COURSES WITH PROVIDER BRAND COVERS -->
-      <section id="courses-section" class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
-          <div>
-            <div class="text-[11px] uppercase tracking-[0.16em] text-black/50 mb-2">01 / VERIFIED 2026 COURSES WITH PROVIDER BRANDING</div>
-            <h2 class="font-heading text-[32px] sm:text-[44px] tracking-tight leading-[1.08] m-0">
-              Top Trending AI Courses (2026)
-            </h2>
-            <p class="text-[15px] text-black/65 mt-2 mb-0 max-w-2xl">
-              Har course par uske official provider ka brand visual aur badge hai—Google, Anthropic, OpenAI, Microsoft, IBM, MIT, IITs (SWAYAM), aur AI Creator Lab ke free interactive Hinglish courses.
-            </p>
-          </div>
-          <input id="course-search" type="text" placeholder="Search Google, Claude, ChatGPT, MIT, Vibe Coding..." class="w-full lg:w-80 rounded-full border border-black/15 bg-white px-4 py-2.5 text-[14px] focus:outline-none focus:border-black" />
+      <!-- TOOL 1: INTERACTIVE PROMPT BUILDER (OUTSIDE ON MAIN PAGE) -->
+      <section id="prompt-builder" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <div class="mb-8">
+          <div class="text-[11px] uppercase tracking-[0.16em] text-black/50 mb-2">FREE CREATOR TOOL 01</div>
+          <h2 class="font-heading text-[32px] sm:text-[44px] tracking-tight leading-[1.08] m-0">
+            Interactive AI Prompt Builder
+          </h2>
+          <p class="text-[15px] text-black/65 mt-2 mb-0 max-w-2xl">
+            Format, AI model, aur Hinglish/English tone choose karo, apna topic likho—1 second mein agency-grade structured prompt copy karne ke liye ready!
+          </p>
         </div>
 
-        <!-- Provider Filter Pills -->
-        <div id="provider-filters" class="flex flex-wrap gap-2 mb-8"></div>
-
-        <!-- Course Cards Grid -->
-        <div id="courses-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-      </section>
-
-      <!-- SECTION 2: LATE 2026 NEW AI FEATURES RADAR -->
-      <section id="features-section" class="bg-[#0d0d10] text-white py-16 sm:py-24 border-y border-white/10">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8">
-          <div class="mb-10">
-            <div class="text-[11px] uppercase tracking-[0.16em] text-amber-400 mb-2">02 / LATE 2026 AI FEATURES RADAR</div>
-            <h2 class="font-heading text-[32px] sm:text-[44px] tracking-tight leading-[1.08] m-0">
-              Naye AI Features Jo 2026 Mein Launch Hue
-            </h2>
-            <p class="text-[15px] text-white/65 mt-2 mb-0 max-w-2xl">
-              Ab AI sirf chat nahi karta—autonomous background agents, live cloud coding machines, aur built-in video/image suites aa chuke hain.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <!-- OpenAI / ChatGPT -->
-            <div class="rounded-3xl bg-white/[0.04] border border-white/12 p-6 sm:p-7 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <span class="inline-flex items-center gap-2 rounded-full bg-white text-black px-3 py-1 text-[12px] font-heading">OpenAI &middot; ChatGPT</span>
-                  <span class="text-[11px] font-mono text-white/50">GPT-6 Series</span>
-                </div>
-                <h3 class="font-heading text-[22px] mb-3">GPT-6 + ChatGPT Work</h3>
-                <ul class="space-y-2.5 text-[14px] text-white/75 p-0 list-none m-0">
-                  <li><strong>Models:</strong> GPT-6 Luna (Free/Go), GPT-6 Sol (Paid), GPT-6 Astra &amp; Pro.</li>
-                  <li><strong>ChatGPT Work:</strong> Cloud machine mein ghanton tak multi-step tasks, scheduled runs &amp; 1,400+ plugins.</li>
-                  <li><strong>Build &amp; Visuals:</strong> Codex coding agent + Images 2.0 on every plan.</li>
-                </ul>
-              </div>
-              <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center text-[13px] text-white underline underline-offset-4 hover:opacity-75">Open ChatGPT &rarr;</a>
-            </div>
-
-            <!-- Google / Gemini -->
-            <div class="rounded-3xl bg-gradient-to-br from-blue-950/60 via-white/[0.05] to-indigo-950/50 border border-blue-400/25 p-6 sm:p-7 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <span class="inline-flex items-center gap-2 rounded-full bg-blue-500 text-white px-3 py-1 text-[12px] font-heading">Google &middot; Gemini</span>
-                  <span class="text-[11px] font-mono text-blue-200">Gemini 4</span>
-                </div>
-                <h3 class="font-heading text-[22px] mb-3">Gemini 4 + Spark + Veo 3.1</h3>
-                <ul class="space-y-2.5 text-[14px] text-white/80 p-0 list-none m-0">
-                  <li><strong>Models:</strong> Gemini 4 Argon &amp; Carbon (LMArena top text performer).</li>
-                  <li><strong>Gemini Spark:</strong> Background agent across Gmail, Calendar, Drive &amp; Daily Brief digests.</li>
-                  <li><strong>All-in-One Media:</strong> Nano Banana image generation + Veo 3.1 video + Google Flow &amp; Antigravity.</li>
-                </ul>
-              </div>
-              <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center text-[13px] text-blue-200 underline underline-offset-4 hover:opacity-75">Open Google Gemini &rarr;</a>
-            </div>
-
-            <!-- Anthropic / Claude -->
-            <div class="rounded-3xl bg-white/[0.04] border border-white/12 p-6 sm:p-7 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <span class="inline-flex items-center gap-2 rounded-full bg-[#D97757] text-white px-3 py-1 text-[12px] font-heading">Anthropic &middot; Claude</span>
-                  <span class="text-[11px] font-mono text-white/50">5.5 / Fable 5.2</span>
-                </div>
-                <h3 class="font-heading text-[22px] mb-3">Claude 5.5 + Cowork + Code</h3>
-                <ul class="space-y-2.5 text-[14px] text-white/75 p-0 list-none m-0">
-                  <li><strong>Models:</strong> Opus 5.5, Sonnet 5.5, Haiku 5.5 &amp; Claude Fable 5.2 for complex engineering.</li>
-                  <li><strong>Claude Cowork:</strong> File-and-app agent ab har Claude chat mein built-in.</li>
-                  <li><strong>Coding Leader:</strong> Claude Code terminal agent + Excel &amp; PowerPoint add-ins.</li>
-                </ul>
-              </div>
-              <a href="https://claude.ai" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center text-[13px] text-white underline underline-offset-4 hover:opacity-75">Open Claude &rarr;</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 3: TRENDING 2026 AI WEBSITES DIRECTORY -->
-      <section id="websites-section" class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-          <div>
-            <div class="text-[11px] uppercase tracking-[0.16em] text-black/50 mb-2">03 / TRENDING 2026 AI WEBSITES DIRECTORY</div>
-            <h2 class="font-heading text-[32px] sm:text-[44px] tracking-tight leading-[1.08] m-0">
-              Best AI Websites &amp; Tools (2026)
-            </h2>
-          </div>
-          <div id="site-cat-filters" class="flex flex-wrap gap-1.5"></div>
-        </div>
-        <div id="websites-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-      </section>
-
-      <!-- SECTION 4: PROMPT VAULT + FREE DOWNLOADABLE STARTER KITS -->
-      <section id="prompts-section" class="max-w-7xl mx-auto px-5 sm:px-8 pb-16 sm:pb-24">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-7 rounded-3xl bg-white border border-black/10 p-6 sm:p-8">
-            <div class="text-[11px] uppercase tracking-[0.16em] text-black/50 mb-1">04 / 1-CLICK PROMPT VAULT</div>
-            <h3 class="font-heading text-[26px] sm:text-[30px] tracking-tight mb-4">Hinglish &amp; Builder Prompts</h3>
-            <div id="prompts-list" class="flex flex-col gap-3"></div>
-          </div>
-
-          <div class="lg:col-span-5 flex flex-col gap-6">
-            <div class="rounded-3xl bg-white border border-black/10 p-6 sm:p-8">
-              <div class="text-[11px] uppercase tracking-[0.16em] text-black/50 mb-1">FREE DOWNLOADS</div>
-              <h3 class="font-heading text-[24px] tracking-tight mb-4">AI Starter Kits</h3>
-              <div id="kits-list" class="flex flex-col gap-2.5"></div>
+          <!-- Builder Controls -->
+          <div class="lg:col-span-6 rounded-3xl bg-white border border-black/10 p-6 sm:p-7 flex flex-col gap-4">
+            <div>
+              <label class="block text-[11.5px] uppercase tracking-[0.12em] text-black/55 mb-2">1. What are you creating?</label>
+              <div id="pb-formats" class="flex flex-wrap gap-1.5"></div>
             </div>
 
-            <div class="rounded-3xl bg-black text-white p-6 sm:p-8">
-              <div class="text-[11px] uppercase tracking-[0.16em] text-white/50 mb-1">OFFICIAL CHANNEL</div>
-              <h3 class="font-heading text-[24px] tracking-tight mb-2">YouTube &middot; @ai_creator_lab_143</h3>
-              <p class="text-[14px] text-white/70 mb-5">Hinglish AI Reels, Vibe Coding tutorials, aur latest 2026 AI tool breakdowns.</p>
-              <a href="https://youtube.com/@ai_creator_lab_143?si=dOTMD-Ga6RfanH-J" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full bg-white text-black px-5 py-2 text-[13.5px] font-heading no-underline hover:opacity-85">Subscribe on YouTube &rarr;</a>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="pb-model" class="block text-[11.5px] uppercase tracking-[0.12em] text-black/55 mb-1.5">2. Target AI Model</label>
+                <select id="pb-model" class="w-full rounded-xl border border-black/15 bg-[#f7f6f2] px-3.5 py-2.5 text-[14px] focus:outline-none focus:border-black">
+                  <option value="Gemini 4">Google Gemini 4</option>
+                  <option value="ChatGPT (GPT-6)">ChatGPT (GPT-6)</option>
+                  <option value="Claude 5.5">Anthropic Claude 5.5</option>
+                  <option value="Cursor / Claude Code">Cursor / Claude Code</option>
+                </select>
+              </div>
+              <div>
+                <label for="pb-tone" class="block text-[11.5px] uppercase tracking-[0.12em] text-black/55 mb-1.5">3. Language &amp; Tone</label>
+                <select id="pb-tone" class="w-full rounded-xl border border-black/15 bg-[#f7f6f2] px-3.5 py-2.5 text-[14px] focus:outline-none focus:border-black">
+                  <option value="Conversational Roman Hinglish (punchy, zero fluff)">Roman Hinglish (Creator Style)</option>
+                  <option value="Crisp, direct English (editorial, zero hype)">Crisp Editorial English</option>
+                  <option value="High-energy viral hook style in Hinglish">Viral Shorts / Reels Hook Style</option>
+                  <option value="Senior engineer technical specification">Senior Technical Spec</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="pb-topic" class="block text-[11.5px] uppercase tracking-[0.12em] text-black/55 mb-1.5">4. Your Topic / Idea</label>
+              <input id="pb-topic" type="text" value="Best free AI tools for Indian students in 2026" placeholder="e.g., How to build a website using AI from phone" class="w-full rounded-xl border border-black/15 bg-white px-4 py-2.5 text-[14.5px] focus:outline-none focus:border-black" />
+            </div>
+
+            <div>
+              <label for="pb-extra" class="block text-[11.5px] uppercase tracking-[0.12em] text-black/55 mb-1.5">5. Optional Constraint / Audience</label>
+              <input id="pb-extra" type="text" placeholder="e.g., Under 45 seconds, include 3 free tools, end with Follow CTA" class="w-full rounded-xl border border-black/15 bg-white px-4 py-2.5 text-[14px] focus:outline-none focus:border-black" />
+            </div>
+          </div>
+
+          <!-- Live Generated Prompt Output -->
+          <div class="lg:col-span-6 rounded-3xl bg-[#0e0e11] text-white border border-white/10 p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] uppercase tracking-[0.14em] text-amber-400">READY-TO-PASTE PROMPT</span>
+                <button id="pb-copy-btn" type="button" class="rounded-full bg-white text-black px-4 py-1.5 text-[12.5px] font-heading border-0 cursor-pointer hover:opacity-85 transition-opacity">Copy Prompt</button>
+              </div>
+              <pre id="pb-output" class="whitespace-pre-wrap break-words rounded-2xl bg-white/[0.06] border border-white/10 p-4 text-[13px] leading-relaxed font-mono text-white/90 min-h-[220px] m-0"></pre>
+            </div>
+            <div class="pt-4 mt-4 border-t border-white/10 flex flex-wrap items-center gap-2 text-[12px]">
+              <span class="text-white/50">Paste directly in:</span>
+              <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="rounded-full bg-white/10 text-white px-3 py-1 no-underline hover:bg-white hover:text-black transition-colors">Gemini &rarr;</a>
+              <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" class="rounded-full bg-white/10 text-white px-3 py-1 no-underline hover:bg-white hover:text-black transition-colors">ChatGPT &rarr;</a>
+              <a href="https://claude.ai" target="_blank" rel="noopener noreferrer" class="rounded-full bg-white/10 text-white px-3 py-1 no-underline hover:bg-white hover:text-black transition-colors">Claude &rarr;</a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 5: LIVE CONTACT & WEEKLY DIGEST (FORMSUBMIT -> Jdbutiya@gmail.com) -->
-      <section id="contact-section" class="border-t border-black/10 bg-white py-16 sm:py-24">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10">
+      <!-- TOOL 2: 3-QUESTION AI TOOL FINDER QUIZ (OUTSIDE ON MAIN PAGE) -->
+      <section id="tool-finder" class="bg-white border-y border-black/10 py-16 sm:py-24">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+          <div class="mb-8">
+            <div class="text-[11px] uppercase tracking-[0.16em] text-black/50 mb-2">FREE CREATOR TOOL 02</div>
+            <h2 class="font-heading text-[32px] sm:text-[42px] tracking-tight leading-[1.08] m-0">
+              2026 AI Tool Finder Quiz
+            </h2>
+            <p class="text-[15px] text-black/65 mt-2 mb-0">
+              3 quick clicks mein apna exact 2026 free/pro AI stack aur best starting course pao.
+            </p>
+          </div>
+          <div id="quiz-container" class="rounded-3xl bg-[#f4f3ef] border border-black/10 p-6 sm:p-8"></div>
+        </div>
+      </section>
+
+      <!-- COURSES FOLDER ENTRY CARD (ALL COURSE FEATURES ORGANIZED INSIDE ONE FOLDER!) -->
+      <section id="courses-folder-section" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <div class="pro-card rounded-3xl bg-[#0e0e11] text-white p-7 sm:p-10 border border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-[11.5px] uppercase tracking-[0.14em] text-amber-300 mb-4">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+              <span>ORGANIZED LEARNING FOLDER</span>
+            </div>
+            <h2 class="font-heading text-[30px] sm:text-[42px] tracking-tight leading-[1.08] mb-3">
+              AI Courses &amp; Resources Hub
+            </h2>
+            <p class="text-[15px] text-white/70 leading-relaxed mb-5">
+              Saare courses (Google, Anthropic, OpenAI, Microsoft, IBM, MIT, SWAYAM &amp; AI Creator Lab Hinglish lessons), 2026 AI Features Radar, 16 Trending AI Websites, aur Downloadable Starter Kits sab ek clean folder ke andar organize kar diye hain.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-open-hub="courses" class="hub-trigger rounded-full bg-white text-black px-5 py-2.5 text-[14px] font-heading border-0 cursor-pointer hover:opacity-85">Open Courses (10) &rarr;</button>
+              <button type="button" data-open-hub="features" class="hub-trigger rounded-full bg-white/10 text-white px-4 py-2.5 text-[13.5px] border border-white/15 cursor-pointer hover:bg-white hover:text-black transition-colors">2026 Features</button>
+              <button type="button" data-open-hub="websites" class="hub-trigger rounded-full bg-white/10 text-white px-4 py-2.5 text-[13.5px] border border-white/15 cursor-pointer hover:bg-white hover:text-black transition-colors">AI Websites (16)</button>
+              <button type="button" data-open-hub="kits" class="hub-trigger rounded-full bg-white/10 text-white px-4 py-2.5 text-[13.5px] border border-white/15 cursor-pointer hover:bg-white hover:text-black transition-colors">Starter Kits</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 shrink-0 lg:w-72">
+            <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-4"><div class="font-heading text-[26px]">10</div><div class="text-[12px] text-white/60">Branded Courses</div></div>
+            <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-4"><div class="font-heading text-[26px]">16</div><div class="text-[12px] text-white/60">2026 AI Sites</div></div>
+            <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-4"><div class="font-heading text-[26px]">12</div><div class="text-[12px] text-white/60">Live Lessons</div></div>
+            <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-4"><div class="font-heading text-[26px]">100%</div><div class="text-[12px] text-white/60">Free Access</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT & WEEKLY DIGEST -->
+      <section id="contact-section" class="border-t border-black/10 bg-white py-16 sm:py-20">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10">
           <div>
-            <div class="text-[11px] uppercase tracking-[0.16em] text-black/50 mb-2">05 / WEEKLY HINGLISH DIGEST</div>
-            <h2 class="font-heading text-[30px] sm:text-[38px] tracking-tight leading-tight mb-3">Stay Ahead of 2026 AI Drops</h2>
-            <p class="text-[15px] text-black/65 mb-6">Har week verified naye AI tools, free courses, aur ready prompts seedha inbox mein.</p>
+            <div class="text-[11px] uppercase tracking-[0.16em] text-black/50 mb-2">WEEKLY HINGLISH DIGEST</div>
+            <h2 class="font-heading text-[28px] sm:text-[34px] tracking-tight mb-2">Join AI Creator Lab</h2>
+            <p class="text-[14.5px] text-black/65 mb-5">Har week naye free AI tools, prompts, aur course drops.</p>
             <div id="digest-box"></div>
           </div>
-
           <div>
             <div class="text-[11px] uppercase tracking-[0.16em] text-black/50 mb-2">DIRECT LINE</div>
-            <h2 class="font-heading text-[30px] sm:text-[38px] tracking-tight leading-tight mb-3">Get in Touch / Pitch an Idea</h2>
-            <p class="text-[15px] text-black/65 mb-6">Direct delivery to <strong>Jdbutiya@gmail.com</strong>.</p>
+            <h2 class="font-heading text-[28px] sm:text-[34px] tracking-tight mb-2">Get in Touch</h2>
+            <p class="text-[14.5px] text-black/65 mb-5">Direct delivery to <strong>Jdbutiya@gmail.com</strong>.</p>
             <div id="contact-box"></div>
           </div>
         </div>
       </section>
 
       <!-- FOOTER -->
-      <footer class="bg-[#0d0d10] text-white py-10 px-5 sm:px-8">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div class="font-heading text-[24px]">AI Creator Lab&reg; &#10035;&#65038;</div>
+      <footer class="bg-[#0e0e11] text-white py-9 px-5 sm:px-8">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="font-heading text-[22px]">AI Creator Lab&reg; &#10035;&#65038;</div>
           <div class="flex flex-wrap items-center gap-4 text-[13px] text-white/65">
             <span>Jdbutiya@gmail.com</span>
             <a href="https://youtube.com/@ai_creator_lab_143?si=dOTMD-Ga6RfanH-J" target="_blank" rel="noopener noreferrer" class="text-white underline">YouTube @ai_creator_lab_143</a>
@@ -404,14 +291,21 @@
       </footer>
     </main>
 
-    <!-- MODAL FOR INTERACTIVE FREE LESSONS & A.R.I.A CHAT -->
-    <div id="modal-backdrop" class="fixed inset-0 z-30 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-      <div id="modal-card" role="dialog" aria-modal="true" class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl bg-white text-black p-6 sm:p-8 shadow-2xl border border-black/10">
-        <div class="flex items-center justify-between mb-5">
-          <span id="modal-kicker" class="font-heading text-xs uppercase tracking-[0.14em] text-black/50">AI Creator Lab&reg;</span>
-          <button id="modal-close" type="button" class="text-sm text-black/70 hover:text-black underline bg-transparent border-0 cursor-pointer">Close</button>
+    <!-- COURSES HUB FOLDER OVERLAY (CONTAINS ALL COURSE FEATURES CLEANLY INSIDE) -->
+    <div id="hub-backdrop" class="fixed inset-0 z-30 hidden justify-end bg-black/50 backdrop-blur-sm">
+      <div role="dialog" aria-modal="true" class="relative w-full max-w-5xl h-full bg-[#f4f3ef] text-black flex flex-col shadow-2xl border-l border-black/10 overflow-hidden">
+        <!-- Folder Header -->
+        <div class="bg-white border-b border-black/10 px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+            <span class="font-heading text-[18px]">Courses &amp; Learning Folder</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5" id="hub-tabs"></div>
+          <button id="hub-close" type="button" class="rounded-full bg-black text-white px-4 py-1.5 text-[13px] border-0 cursor-pointer hover:opacity-85">Close Folder</button>
         </div>
-        <div id="modal-body"></div>
+
+        <!-- Folder Body -->
+        <div id="hub-body" class="flex-1 overflow-y-auto p-5 sm:p-8"></div>
       </div>
     </div>
 
@@ -421,159 +315,68 @@
         const FORMSUBMIT_URL = 'https://formsubmit.co/ajax/' + CONTACT_EMAIL;
         const TYPEWRITER_TEXT = 'Glad you stopped in. Good taste tends to find us. Now, what are we building?';
 
-        // Crisp inline SVG provider brand emblems so every course card clearly displays whose course it is
         const PROVIDER_LOGOS = {
-          Google: {
-            bg: 'linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%)',
-            badge: 'By Google',
-            svg: '<svg viewBox="0 0 48 48" class="w-10 h-10"><circle cx="24" cy="24" r="22" fill="#fff"/><path fill="#4285F4" d="M35.5 24.3c0-.8-.1-1.6-.2-2.3H24v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M24 36c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.8-5h-4v3.1C15.2 33.4 19.3 36 24 36z"/><path fill="#FBBC05" d="M17.2 26.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3v-3.1h-4C12.4 20.2 12 22.1 12 24s.4 3.8 1.2 5.4l4-3.1z"/><path fill="#EA4335" d="M24 16.7c1.8 0 3.4.6 4.6 1.8l3.5-3.5C30 13.1 27.2 12 24 12c-4.7 0-8.8 2.6-10.8 6.6l4 3.1c.9-2.9 3.6-5 6.8-5z"/></svg>',
-          },
-          Anthropic: {
-            bg: 'linear-gradient(135deg, #d97757 0%, #8c3b23 100%)',
-            badge: 'By Anthropic',
-            svg: '<svg viewBox="0 0 48 48" class="w-10 h-10"><circle cx="24" cy="24" r="22" fill="#fff"/><path fill="#141413" d="M27.8 14h3.9l7.3 20h-4l-1.5-4.4h-7.2L24.8 34h-3.9l6.9-20zm-.3 12.4h4.7l-2.3-7-2.4 7zM16.2 14h3.9l-7.2 20H9l7.2-20z"/></svg>',
-          },
-          OpenAI: {
-            bg: 'linear-gradient(135deg, #18181b 0%, #3f3f46 100%)',
-            badge: 'OpenAI / Vanderbilt',
-            svg: '<svg viewBox="0 0 48 48" class="w-10 h-10"><circle cx="24" cy="24" r="22" fill="#fff"/><circle cx="24" cy="24" r="11" fill="none" stroke="#111" stroke-width="3"/><circle cx="24" cy="24" r="4.5" fill="#111"/></svg>',
-          },
-          Microsoft: {
-            bg: 'linear-gradient(135deg, #0078d4 0%, #004e8c 100%)',
-            badge: 'By Microsoft & LinkedIn',
-            svg: '<svg viewBox="0 0 48 48" class="w-10 h-10"><rect width="48" height="48" rx="12" fill="#fff"/><rect x="11" y="11" width="12" height="12" fill="#F25022"/><rect x="25" y="11" width="12" height="12" fill="#7FBA00"/><rect x="11" y="25" width="12" height="12" fill="#00A4EF"/><rect x="25" y="25" width="12" height="12" fill="#FFB900"/></svg>',
-          },
-          IBM: {
-            bg: 'linear-gradient(135deg, #0f62fe 0%, #002d9c 100%)',
-            badge: 'By IBM SkillsBuild',
-            svg: '<svg viewBox="0 0 48 48" class="w-10 h-10"><rect width="48" height="48" rx="12" fill="#fff"/><text x="24" y="30" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="16" fill="#0f62fe">IBM</text></svg>',
-          },
-          MIT: {
-            bg: 'linear-gradient(135deg, #a31f34 0%, #5c0f1b 100%)',
-            badge: 'By MIT',
-            svg: '<svg viewBox="0 0 48 48" class="w-10 h-10"><rect width="48" height="48" rx="12" fill="#fff"/><text x="24" y="30" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="16" fill="#a31f34">MIT</text></svg>',
-          },
-          SWAYAM: {
-            bg: 'linear-gradient(135deg, #ea580c 0%, #9a3412 100%)',
-            badge: 'Govt. of India / IITs',
-            svg: '<svg viewBox="0 0 48 48" class="w-10 h-10"><rect width="48" height="48" rx="12" fill="#fff"/><text x="24" y="29" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="13" fill="#c2410c">IITs</text></svg>',
-          },
-          'AI Creator Lab': {
-            bg: 'linear-gradient(135deg, #111113 0%, #2b2b30 100%)',
-            badge: 'AI Creator Lab® Original',
-            svg: '<svg viewBox="0 0 48 48" class="w-10 h-10"><rect width="48" height="48" rx="12" fill="#f7f4ec"/><g stroke="#000" stroke-width="4" stroke-linecap="round"><line x1="24" y1="11" x2="24" y2="37"/><line x1="11" y1="24" x2="37" y2="24"/><line x1="15" y1="15" x2="33" y2="33"/><line x1="33" y1="15" x2="15" y2="33"/></g></svg>',
-          },
+          Google: { bg: 'linear-gradient(135deg,#1a73e8,#0d47a1)', badge: 'By Google', svg: '<svg viewBox="0 0 48 48" class="w-9 h-9"><circle cx="24" cy="24" r="22" fill="#fff"/><path fill="#4285F4" d="M35.5 24.3c0-.8-.1-1.6-.2-2.3H24v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M24 36c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.8-5h-4v3.1C15.2 33.4 19.3 36 24 36z"/><path fill="#FBBC05" d="M17.2 26.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3v-3.1h-4C12.4 20.2 12 22.1 12 24s.4 3.8 1.2 5.4l4-3.1z"/><path fill="#EA4335" d="M24 16.7c1.8 0 3.4.6 4.6 1.8l3.5-3.5C30 13.1 27.2 12 24 12c-4.7 0-8.8 2.6-10.8 6.6l4 3.1c.9-2.9 3.6-5 6.8-5z"/></svg>' },
+          Anthropic: { bg: 'linear-gradient(135deg,#d97757,#8c3b23)', badge: 'By Anthropic', svg: '<svg viewBox="0 0 48 48" class="w-9 h-9"><circle cx="24" cy="24" r="22" fill="#fff"/><path fill="#141413" d="M27.8 14h3.9l7.3 20h-4l-1.5-4.4h-7.2L24.8 34h-3.9l6.9-20zm-.3 12.4h4.7l-2.3-7-2.4 7zM16.2 14h3.9l-7.2 20H9l7.2-20z"/></svg>' },
+          OpenAI: { bg: 'linear-gradient(135deg,#18181b,#3f3f46)', badge: 'OpenAI / Vanderbilt', svg: '<svg viewBox="0 0 48 48" class="w-9 h-9"><circle cx="24" cy="24" r="22" fill="#fff"/><circle cx="24" cy="24" r="11" fill="none" stroke="#111" stroke-width="3"/><circle cx="24" cy="24" r="4.5" fill="#111"/></svg>' },
+          Microsoft: { bg: 'linear-gradient(135deg,#0078d4,#004e8c)', badge: 'By Microsoft', svg: '<svg viewBox="0 0 48 48" class="w-9 h-9"><rect width="48" height="48" rx="12" fill="#fff"/><rect x="11" y="11" width="12" height="12" fill="#F25022"/><rect x="25" y="11" width="12" height="12" fill="#7FBA00"/><rect x="11" y="25" width="12" height="12" fill="#00A4EF"/><rect x="25" y="25" width="12" height="12" fill="#FFB900"/></svg>' },
+          IBM: { bg: 'linear-gradient(135deg,#0f62fe,#002d9c)', badge: 'By IBM SkillsBuild', svg: '<svg viewBox="0 0 48 48" class="w-9 h-9"><rect width="48" height="48" rx="12" fill="#fff"/><text x="24" y="30" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="16" fill="#0f62fe">IBM</text></svg>' },
+          MIT: { bg: 'linear-gradient(135deg,#a31f34,#5c0f1b)', badge: 'By MIT', svg: '<svg viewBox="0 0 48 48" class="w-9 h-9"><rect width="48" height="48" rx="12" fill="#fff"/><text x="24" y="30" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="16" fill="#a31f34">MIT</text></svg>' },
+          SWAYAM: { bg: 'linear-gradient(135deg,#ea580c,#9a3412)', badge: 'Govt. of India / IITs', svg: '<svg viewBox="0 0 48 48" class="w-9 h-9"><rect width="48" height="48" rx="12" fill="#fff"/><text x="24" y="29" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="13" fill="#c2410c">IITs</text></svg>' },
+          'AI Creator Lab': { bg: 'linear-gradient(135deg,#111113,#2b2b30)', badge: 'AI Creator Lab®', svg: '<svg viewBox="0 0 48 48" class="w-9 h-9"><rect width="48" height="48" rx="12" fill="#f7f4ec"/><g stroke="#000" stroke-width="4" stroke-linecap="round"><line x1="24" y1="11" x2="24" y2="37"/><line x1="11" y1="24" x2="37" y2="24"/><line x1="15" y1="15" x2="33" y2="33"/><line x1="33" y1="15" x2="15" y2="33"/></g></svg>' },
         };
 
         const COURSES = [
-          // Official 2026 Trending Courses from Google Search
-          {
-            id: 'google-ai-cert', provider: 'Google', title: 'Google AI Professional Certificate (Vibe Coding & GenAI)',
-            level: 'Beginner', duration: '3–6 Months', tag: 'Trending 2026', access: 'Free Audit',
-            summary: 'Google ka flagship Coursera course—Vibe coding, debugging, AI app design, planning, aur responsible AI cover karta hai.',
-            url: 'https://www.coursera.org/courses?query=free&skills=Artificial%20Intelligence',
-          },
-          {
-            id: 'anthropic-fluency', provider: 'Anthropic', title: 'Anthropic — AI Fluency for Students & Builders',
-            level: 'Beginner', duration: '1–4 Weeks', tag: 'Official Anthropic', access: 'Free',
-            summary: 'Anthropic ka official AI literacy, critical thinking, automation, aur practical Claude workflows course.',
-            url: 'https://www.coursera.org/courses?query=free&skills=Artificial%20Intelligence',
-          },
-          {
-            id: 'vanderbilt-chatgpt', provider: 'OpenAI', title: 'ChatGPT: Master Free AI Tools & Context Engineering',
-            level: 'Beginner', duration: 'Self-Paced', tag: '4.8★ Top Rated', access: 'Free Audit',
-            summary: 'Prompt patterns, Context Engineering, RAG, aur ChatGPT productivity automation by Vanderbilt University.',
-            url: 'https://www.coursera.org/courses?query=free&skills=Artificial%20Intelligence',
-          },
-          {
-            id: 'microsoft-genai', provider: 'Microsoft', title: 'Microsoft — Career Essentials in Generative AI',
-            level: 'Beginner', duration: '4 hrs 14 min', tag: 'Free Certificate', access: 'Free',
-            summary: 'Microsoft & LinkedIn ka crisp beginner-to-pro course: Generative AI fundamentals, Copilot workflows, aur prompting.',
-            url: 'https://campustodrive.com/9-best-free-ai-courses-in-india-in-2026/',
-          },
-          {
-            id: 'ibm-ai-foundations', provider: 'IBM', title: 'IBM AI Foundations for Everyone',
-            level: 'Beginner', duration: 'Self-Paced', tag: 'Free Digital Badge', access: 'Free',
-            summary: 'Non-coders ke liye IBM SkillsBuild ka guided generative AI, prompt structure, aur AI ethics program.',
-            url: 'https://zerotoai.in/blogs/top-5-free-ai-courses-india-2026',
-          },
-          {
-            id: 'mit-deep-learning', provider: 'MIT', title: 'MIT 6.S191 — Introduction to Deep Learning (2026)',
-            level: 'Intermediate', duration: '8 Weeks', tag: 'Official MIT', access: 'Free',
-            summary: 'MIT ka world-famous free deep learning, LLMs, aur modern generative AI architecture lecture series.',
-            url: 'https://www.scaler.com/blog/best-ai-courses-in-2026-india-global/',
-          },
-          {
-            id: 'swayam-nptel', provider: 'SWAYAM', title: 'SWAYAM NPTEL AI Foundations (IITs)',
-            level: 'Beginner', duration: 'Self-Paced', tag: 'India Official', access: 'Free',
-            summary: 'Government of India aur IIT professors dwara free academic AI foundation portal for Indian students.',
-            url: 'https://zerotoai.in/blogs/top-5-free-ai-courses-india-2026',
-          },
-          // AI Creator Lab Originals with built-in interactive Hinglish lessons
-          {
-            id: 'acl-claude-code', provider: 'AI Creator Lab', title: 'Claude Code, Gemini CLI & Vibe Coding Lab',
-            level: 'Beginner → Pro', duration: '4 Live Lessons', tag: 'Hinglish Interactive', access: 'Free',
-            summary: 'Terminal-first AI coding, rules files, website shipping, aur GitHub Pages deployment bina heavy boilerplate ke.',
-            interactive: true,
-          },
-          {
-            id: 'acl-prompt-blueprint', provider: 'AI Creator Lab', title: 'Hinglish Prompt Engineering & Reels Script Lab',
-            level: 'Beginner', duration: '4 Live Lessons', tag: 'Hinglish Interactive', access: 'Free',
-            summary: 'System prompts, voice matching, 0.35s viral Reel hooks, aur structured JSON workflows for Indian creators.',
-            interactive: true,
-          },
-          {
-            id: 'acl-chatgpt-gemini', provider: 'AI Creator Lab', title: 'ChatGPT Work, Gemini Spark & Claude Cowork Guide',
-            level: 'Beginner', duration: '4 Live Lessons', tag: 'Late 2026 Special', access: 'Free',
-            summary: '2026 ke naye autonomous AI agents, Nano Banana images, Veo 3.1 video, aur NotebookLM research stack.',
-            interactive: true,
-          },
+          { id: 'google-ai', provider: 'Google', title: 'Google AI Professional Certificate (Vibe Coding & GenAI)', level: 'Beginner', duration: '3–6 Months', access: 'Free Audit', summary: 'Google ka flagship Coursera program—Vibe coding, debugging, AI app design & generative AI.', url: 'https://www.coursera.org/courses?query=free&skills=Artificial%20Intelligence' },
+          { id: 'anthropic-ai', provider: 'Anthropic', title: 'Anthropic — AI Fluency for Students & Builders', level: 'Beginner', duration: '1–4 Weeks', access: 'Free', summary: 'Official Anthropic course covering AI literacy, critical thinking, automation & Claude workflows.', url: 'https://www.coursera.org/courses?query=free&skills=Artificial%20Intelligence' },
+          { id: 'openai-vanderbilt', provider: 'OpenAI', title: 'ChatGPT: Master Free AI Tools & Context Engineering', level: 'Beginner', duration: 'Self-Paced', access: 'Free Audit', summary: 'Prompt patterns, Context Engineering, RAG & ChatGPT productivity by Vanderbilt University.', url: 'https://www.coursera.org/courses?query=free&skills=Artificial%20Intelligence' },
+          { id: 'ms-genai', provider: 'Microsoft', title: 'Microsoft — Career Essentials in Generative AI', level: 'Beginner', duration: '4h 14m', access: 'Free', summary: 'Microsoft & LinkedIn free course on Generative AI fundamentals, Copilot & prompting.', url: 'https://campustodrive.com/9-best-free-ai-courses-in-india-in-2026/' },
+          { id: 'ibm-ai', provider: 'IBM', title: 'IBM AI Foundations for Everyone', level: 'Beginner', duration: 'Self-Paced', access: 'Free', summary: 'Non-coders ke liye IBM SkillsBuild guided generative AI & prompt structure badge.', url: 'https://zerotoai.in/blogs/top-5-free-ai-courses-india-2026' },
+          { id: 'mit-dl', provider: 'MIT', title: 'MIT 6.S191 — Introduction to Deep Learning (2026)', level: 'Intermediate', duration: '8 Weeks', access: 'Free', summary: 'MIT ka world-famous free deep learning & modern LLM architecture lecture series.', url: 'https://www.scaler.com/blog/best-ai-courses-in-2026-india-global/' },
+          { id: 'swayam-iit', provider: 'SWAYAM', title: 'SWAYAM NPTEL AI Foundations (IITs)', level: 'Beginner', duration: 'Self-Paced', access: 'Free', summary: 'Government of India & IIT professors dwara free academic AI foundation portal.', url: 'https://zerotoai.in/blogs/top-5-free-ai-courses-india-2026' },
+          { id: 'acl-vibe', provider: 'AI Creator Lab', title: 'Claude Code, Gemini CLI & Vibe Coding Lab', level: 'Beginner → Pro', duration: '4 Live Lessons', access: 'Free', summary: 'Spec-first vibe coding, rules files, zero-Termux GitHub Pages hosting & GA4 tracking.', interactive: true },
+          { id: 'acl-prompt', provider: 'AI Creator Lab', title: 'Hinglish Prompt Engineering & Reels Script Lab', level: 'Beginner', duration: '4 Live Lessons', access: 'Free', summary: '4-part system prompts, Hinglish voice matching, 0.35s Reel hooks & editor critique loops.', interactive: true },
+          { id: 'acl-2026', provider: 'AI Creator Lab', title: 'ChatGPT Work, Gemini Spark & Claude Cowork Guide', level: 'Beginner', duration: '4 Live Lessons', access: 'Free', summary: 'Late 2026 autonomous agents, Nano Banana images, Veo 3.1 video & NotebookLM research.', interactive: true },
         ];
 
         const INTERACTIVE_LESSONS = {
-          'acl-claude-code': [
-            { title: '1. Vibe Coding: Idea to Clear 5-Line Spec', concept: 'Seedha "website bana do" bolne ke bajay 5-line spec likho (Target User + Visual Style + Sections + Interactive Controls) — output 10x sharp aata hai.', prompt: 'Before writing code, create a 1-page frontend spec for [MY IDEA] with mobile-first Tailwind UI and zero placeholders.' },
-            { title: '2. Claude Code & Gemini CLI Context Rules', concept: 'Har repo mein CLAUDE.md / GEMINI.md rules file rakho taaki coding agent hamesha clean responsive code likhe.', prompt: 'Create a 10-line project rules file enforcing clean Swiss typography, mobile responsiveness, and strict error handling.' },
-            { title: '3. Free Static Hosting (Zero Termux Needed)', concept: 'Single-file HTML + Tailwind CDN sites direct browser se GitHub Pages ya Netlify Drop par 100% free deploy ho jaati hain.', prompt: 'Package my web app as a zero-build static index.html ready for instant GitHub Pages upload.' },
-            { title: '4. Live Forms, SEO Sitemap & GA4 Tracking', concept: 'FormSubmit AJAX se real Gmail leads pao, sitemap.xml se Google Search index karwao, aur GA4 Measurement ID se realtime traffic dekho.', prompt: 'Generate sitemap.xml, robots.txt, Open Graph tags, and FormSubmit AJAX handler for my live GitHub Pages URL.' },
+          'acl-vibe': [
+            { title: '1. Vibe Coding: Idea to 5-Line Spec', concept: 'Seedha "website bana do" bolne ke bajay 5-line spec likho (Target User + Style + Sections + Interactive Controls)—output 10x sharp aata hai.', prompt: 'Before writing code, turn [MY IDEA] into a concise mobile-first frontend spec with zero placeholders.' },
+            { title: '2. Context Rules (CLAUDE.md / GEMINI.md)', concept: 'Repo root mein rules file rakho taaki har AI edit clean responsive Tailwind aur accessible buttons follow kare.', prompt: 'Create a 10-line project rules file enforcing Swiss editorial typography, mobile responsiveness, and clean state.' },
+            { title: '3. Free Browser Hosting (Zero Termux)', concept: 'Static single-file index.html direct browser se GitHub Pages ya Netlify Drop par 100% free deploy hota hai.', prompt: 'Package my web app as a zero-build static index.html ready for instant GitHub Pages upload.' },
+            { title: '4. Live Forms, SEO Sitemap & GA4', concept: 'FormSubmit AJAX se real Gmail leads pao, sitemap.xml se Google Search index karwao, aur GA4 se realtime traffic dekho.', prompt: 'Generate sitemap.xml, robots.txt, Open Graph tags, and FormSubmit AJAX handler for my live site.' },
           ],
-          'acl-prompt-blueprint': [
-            { title: '1. 4-Part High-Signal System Prompt', concept: 'Role + Context + Negative Constraints + Exact Output Format — ye 4 blocks har AI model par generic answers khatam kar dete hain.', prompt: 'Act as a sharp Hinglish tech creator strategist. Explain Agentic AI in 3 bullets under 75 words. Zero fluff.' },
-            { title: '2. Few-Shot Voice Matching (Roman Hinglish)', concept: 'Apne 2 real captions <example> tags mein daal do toh AI tumhari exact Hinglish rhythm aur slang copy kar leta hai.', prompt: 'Match my Hinglish tone from these 2 samples and write a 3-line Reel hook about Google Antigravity.' },
-            { title: '3. 0.35s Viral Reel Cover + 3-Second Hook', concept: 'Cover par max 3–4 bold words rakho aur pehle 3 seconds mein curiosity ya instant visual payoff do.', prompt: 'Topic: Best Free AI Tools 2026. Write 5 scroll-stopping Roman Hinglish hooks under 8 words + 1 bold cover headline.' },
+          'acl-prompt': [
+            { title: '1. 4-Part High-Signal System Prompt', concept: 'Role + Context + Negative Constraints + Output Format — ye 4 blocks generic AI answers khatam kar dete hain.', prompt: 'Act as a sharp Hinglish tech creator strategist. Explain Agentic AI in 3 bullets under 75 words. Zero fluff.' },
+            { title: '2. Few-Shot Roman Hinglish Voice Matching', concept: 'Apne 2 real captions <example> tags mein daal do toh AI tumhari exact rhythm aur slang pakad leta hai.', prompt: 'Match my Hinglish style from these 2 samples and write a 3-line Reel hook about Google Antigravity.' },
+            { title: '3. 0.35s Viral Cover + 3-Second Hook', concept: 'Cover par max 3–4 bold words rakho aur pehle 3 seconds mein curiosity ya instant visual payoff do.', prompt: 'Topic: Best Free AI Tools 2026. Write 5 scroll-stopping Roman Hinglish hooks under 8 words + 1 bold cover text.' },
             { title: '4. Ruthless Editor Critique Loop', concept: 'Pehla draft kabhi final mat maano—AI ko strict editor bana kar 30% filler words katwao.', prompt: 'Critique your previous script like a viral editor. Cut 30% fluff and rewrite the weakest 2 lines punchier.' },
           ],
-          'acl-chatgpt-gemini': [
-            { title: '1. Autonomous Agents: ChatGPT Work, Spark & Cowork', concept: 'Late 2026 mein teeno flagship assistants ab multi-step background tasks khud run karte hain—research, drafts, aur app actions automate karo.', prompt: 'Compare when I should use ChatGPT Work vs Gemini Spark vs Claude Cowork for a solo tech creator workflow.' },
-            { title: '2. Gemini 4 + Nano Banana + Veo 3.1 Media Stack', concept: 'Gemini akela flagship hai jo built-in images (Nano Banana) aur video (Veo 3.1 / Google Flow) dono ek hi ecosystem mein deta hai.', prompt: 'Design a minimalist editorial thumbnail prompt for Nano Banana + a 6-second B-roll video prompt for Veo 3.1.' },
-            { title: '3. Zero-Hallucination Research with Gemini Notebook', concept: 'PDFs, docs, aur YouTube links upload karke strict source-grounded summaries aur Audio Overviews nikalo.', prompt: 'From my uploaded sources only, extract 5 verified 2026 AI statistics with exact citations.' },
-            { title: '4. ₹0/Month Multi-Model Creator Stack', concept: 'ChatGPT Free + Gemini Free + Google AI Studio + GitHub Copilot Free + Ollama local models se bina heavy bills ke pro output nikalo.', prompt: 'Build a ₹0/month 2026 AI stack for an Indian creator covering writing, coding, images, video, and research.' },
+          'acl-2026': [
+            { title: '1. Autonomous Agents: Work, Spark & Cowork', concept: 'Late 2026 mein ChatGPT Work, Gemini Spark, aur Claude Cowork multi-step background tasks khud run karte hain.', prompt: 'Compare when I should use ChatGPT Work vs Gemini Spark vs Claude Cowork for a solo creator workflow.' },
+            { title: '2. Gemini 4 + Nano Banana + Veo 3.1', concept: 'Gemini akela flagship hai jo built-in images (Nano Banana) aur video (Veo 3.1 / Google Flow) dono ek hi ecosystem mein deta hai.', prompt: 'Design a minimalist thumbnail prompt for Nano Banana + a 6-second B-roll prompt for Veo 3.1.' },
+            { title: '3. Zero-Hallucination Gemini Notebook', concept: 'PDFs, docs, aur YouTube links upload karke strict source-grounded summaries aur Audio Overviews nikalo.', prompt: 'From my uploaded sources only, extract 5 verified 2026 AI statistics with exact citations.' },
+            { title: '4. ₹0/Month Multi-Model Stack', concept: 'ChatGPT Free + Gemini Free + Google AI Studio + GitHub Copilot Free + Ollama local models se bina heavy bills ke pro output nikalo.', prompt: 'Build a ₹0/month 2026 AI stack for an Indian creator covering writing, coding, images, video, and research.' },
           ],
         };
 
         const TRENDING_WEBSITES = [
-          { name: 'Google Antigravity', cat: 'Vibe Coding', free: 'Free', desc: 'Google ka next-gen AI app builder.', url: 'https://labs.google' },
+          { name: 'Google Antigravity', cat: 'Vibe Coding', free: 'Free', desc: 'Google ka AI app builder.', url: 'https://labs.google' },
           { name: 'Lovable', cat: 'Vibe Coding', free: '5 credits/day', desc: 'Prompt se full-stack web apps.', url: 'https://lovable.dev' },
-          { name: 'Vercel v0', cat: 'Vibe Coding', free: 'Freemium', desc: 'UI & React design prototyping + deploy.', url: 'https://v0.dev' },
-          { name: 'Google AI Studio', cat: 'Vibe Coding', free: 'Free Tier', desc: 'Direct Gemini API & app prototyping.', url: 'https://aistudio.google.com' },
-          { name: 'Cursor', cat: 'Vibe Coding', free: 'Freemium', desc: 'AI-first code editor for fast shipping.', url: 'https://cursor.com' },
-          { name: 'Google Flow', cat: 'Video & Image', free: '50 credits/day', desc: 'AI filmmaking & Veo video generation.', url: 'https://labs.google/flow' },
-          { name: 'Adobe Firefly', cat: 'Video & Image', free: 'Freemium', desc: 'Commercially safe AI design & images.', url: 'https://firefly.adobe.com' },
-          { name: 'Higgsfield', cat: 'Video & Image', free: 'Freemium', desc: 'Cinematic camera-controlled AI video.', url: 'https://higgsfield.ai' },
-          { name: 'Gemini Notebook', cat: 'Research & Agents', free: 'Free', desc: 'Source-grounded study & audio briefs.', url: 'https://notebooklm.google.com' },
-          { name: 'Perplexity', cat: 'Research & Agents', free: 'Freemium', desc: 'Real-time cited AI search engine.', url: 'https://perplexity.ai' },
-          { name: 'Gumloop', cat: 'Research & Agents', free: 'Freemium', desc: 'No-code AI workflow & agent builder.', url: 'https://gumloop.com' },
-          { name: 'Ollama', cat: 'Audio & Local AI', free: 'Open Source', desc: 'Run Llama, DeepSeek & Qwen offline.', url: 'https://ollama.com' },
-          { name: 'ElevenLabs', cat: 'Audio & Local AI', free: 'Freemium', desc: 'Ultra-realistic AI voiceovers & SFX.', url: 'https://elevenlabs.io' },
-          { name: 'Consensus', cat: 'Research & Agents', free: 'Freemium', desc: 'AI search across 200M+ research papers.', url: 'https://consensus.app' },
-          { name: 'Gamma', cat: 'Video & Image', free: 'Freemium', desc: 'Instant AI slide decks & web docs.', url: 'https://gamma.app' },
-          { name: 'Descript', cat: 'Audio & Local AI', free: 'Freemium', desc: 'Edit video & podcasts like a text doc.', url: 'https://descript.com' },
-        ];
-
-        const PROMPTS = [
-          { id: 'p1', title: '0.35s Viral Hinglish Reel Hook', text: 'Act as a Hinglish tech creator strategist. Topic: [TOPIC]. Give 5 scroll-stopping hooks under 8 words + 1 bold 3-word cover headline + 45s 3-beat script.' },
-          { id: 'p2', title: '2026 Multi-Agent Workflow Spec', text: 'Design an autonomous workflow combining Gemini Spark / ChatGPT Work / n8n to monitor daily AI launches, summarize in Hinglish, and save to Google Sheets.' },
-          { id: 'p3', title: 'Vibe Coding Clean UI Prompt', text: 'Build a responsive mobile-first landing page in clean Swiss editorial style with zero clutter, accessible buttons, and working interactive filters for [IDEA].' },
+          { name: 'Vercel v0', cat: 'Vibe Coding', free: 'Freemium', desc: 'UI & React prototyping + deploy.', url: 'https://v0.dev' },
+          { name: 'Google AI Studio', cat: 'Vibe Coding', free: 'Free Tier', desc: 'Direct Gemini API & prototyping.', url: 'https://aistudio.google.com' },
+          { name: 'Cursor', cat: 'Vibe Coding', free: 'Freemium', desc: 'AI-first code editor.', url: 'https://cursor.com' },
+          { name: 'Google Flow', cat: 'Video & Image', free: '50 credits/day', desc: 'AI filmmaking & Veo video.', url: 'https://labs.google/flow' },
+          { name: 'Adobe Firefly', cat: 'Video & Image', free: 'Freemium', desc: 'Commercially safe AI images.', url: 'https://firefly.adobe.com' },
+          { name: 'Higgsfield', cat: 'Video & Image', free: 'Freemium', desc: 'Cinematic AI camera video.', url: 'https://higgsfield.ai' },
+          { name: 'Gemini Notebook', cat: 'Research & Agents', free: 'Free', desc: 'Source-grounded study notebooks.', url: 'https://notebooklm.google.com' },
+          { name: 'Perplexity', cat: 'Research & Agents', free: 'Freemium', desc: 'Real-time cited AI search.', url: 'https://perplexity.ai' },
+          { name: 'Gumloop', cat: 'Research & Agents', free: 'Freemium', desc: 'No-code AI workflow builder.', url: 'https://gumloop.com' },
+          { name: 'Consensus', cat: 'Research & Agents', free: 'Freemium', desc: 'Search 200M+ research papers.', url: 'https://consensus.app' },
+          { name: 'Ollama', cat: 'Audio & Local AI', free: 'Open Source', desc: 'Run Llama & DeepSeek offline.', url: 'https://ollama.com' },
+          { name: 'ElevenLabs', cat: 'Audio & Local AI', free: 'Freemium', desc: 'Realistic AI voiceovers & SFX.', url: 'https://elevenlabs.io' },
+          { name: 'Gamma', cat: 'Video & Image', free: 'Freemium', desc: 'Instant AI decks & web docs.', url: 'https://gamma.app' },
+          { name: 'Descript', cat: 'Audio & Local AI', free: 'Freemium', desc: 'Edit video like a text doc.', url: 'https://descript.com' },
         ];
 
         const KITS = [
@@ -582,23 +385,24 @@
           { id: 'k3', file: 'reels-checklist-2026.md', title: '9:16 Reels Production Checklist', content: '# Reels Checklist\n- [ ] 0.35s cover\n- [ ] 3s hook\n- [ ] -14 LUFS voiceover\n- [ ] Clean Follow CTA\n' },
         ];
 
+        const PB_FORMATS = ['9:16 Reel / Short', 'YouTube Script', 'Vibe Coding Spec', 'AI Thumbnail', 'Study Summary'];
+
         const state = {
-          provider: 'All',
-          courseSearch: '',
-          siteCat: 'All',
-          copiedId: null,
-          ariaMsgs: [{ sender: 'aria', text: 'Hey! Main A.R.I.A hoon. Batao kya seekhna hai (Google AI, Claude Code, ChatGPT, Vibe Coding, ya Free AI Websites)—main best 2026 pick bata dunga.' }],
+          pbFormat: '9:16 Reel / Short',
+          quizGoal: null,
+          quizBudget: null,
+          quizDevice: null,
+          hubOpen: false,
+          hubTab: 'courses',
+          hubProvider: 'All',
+          hubLesson: null, // { cid, idx }
           digestName: '', digestEmail: '', digestSending: false, digestDone: false, digestErr: '',
           formName: '', formEmail: '', formMsg: '', formSending: false, formDone: false, formErr: '',
         };
 
-        function esc(s) {
-          return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-        }
+        function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
         function copySafe(text) {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            return navigator.clipboard.writeText(text).catch(function () { fbCopy(text); });
-          }
+          if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).catch(function () { fbCopy(text); });
           fbCopy(text); return Promise.resolve();
         }
         function fbCopy(text) {
@@ -667,198 +471,249 @@
           setTimeout(function () { lbl.innerHTML = 'Reach us: <span class="underline underline-offset-1">' + CONTACT_EMAIL + '</span>'; }, 1800);
         });
 
-        // Render Courses with Official Provider Visual Cover Banners
-        const providers = ['All', 'Google', 'Anthropic', 'OpenAI', 'Microsoft', 'IBM', 'MIT', 'SWAYAM', 'AI Creator Lab'];
-        function renderCourses() {
-          document.getElementById('provider-filters').innerHTML = providers.map(function (p) {
-            const act = state.provider === p;
-            return '<button type="button" data-prov="' + esc(p) + '" class="prov-btn rounded-full px-3.5 py-1.5 text-[13px] cursor-pointer border transition-colors ' + (act ? 'bg-black text-white border-black' : 'bg-white text-black border-black/15 hover:border-black') + '">' + esc(p) + '</button>';
-          }).join('');
+        // === TOOL 1: INTERACTIVE PROMPT BUILDER ===
+        function buildPromptText() {
+          const model = document.getElementById('pb-model').value;
+          const tone = document.getElementById('pb-tone').value;
+          const topic = document.getElementById('pb-topic').value.trim() || '[INSERT YOUR TOPIC]';
+          const extra = document.getElementById('pb-extra').value.trim();
 
-          const q = state.courseSearch.trim().toLowerCase();
-          const list = COURSES.filter(function (c) {
-            if (state.provider !== 'All' && c.provider !== state.provider) return false;
-            if (q && !(c.title + ' ' + c.provider + ' ' + c.summary).toLowerCase().includes(q)) return false;
-            return true;
-          });
+          const rulesByFormat = {
+            '9:16 Reel / Short': 'Output:\n1. Bold 0.35s cover text (max 4 words)\n2. 5 scroll-stopping opening hooks (under 8 words each)\n3. Complete 40-second script with [VISUAL] and [CAPTION] beats\n4. Clean Follow CTA',
+            'YouTube Script': 'Output:\n1. 3 high-CTR title options + 2-word thumbnail text\n2. 15s cold open showing final payoff first\n3. Step-by-step live walkthrough structure with timestamps\n4. Honest pros/cons & clear verdict',
+            'Vibe Coding Spec': 'Before writing code, output:\n1. Core user flows & minimal component tree\n2. Exact visual style (mobile-first Tailwind, clean contrast)\n3. Interactive state & edge cases\nWait for my "go" before generating code with zero placeholders.',
+            'AI Thumbnail': 'Output 3 high-CTR thumbnail concepts:\n- Max 2–3 bold words (never repeat the full title)\n- Exact subject expression, lighting direction & contrast\n- Ready-to-paste text-free AI image background prompt',
+            'Study Summary': 'Output:\n1. 3-line simple explanation using a real-life analogy\n2. Top 5 key takeaways in crisp bullets\n3. 3 self-test questions + 1 five-minute practical exercise',
+          };
 
-          document.getElementById('courses-grid').innerHTML = list.map(function (c) {
-            const brand = PROVIDER_LOGOS[c.provider] || PROVIDER_LOGOS['AI Creator Lab'];
-            const actionBtn = c.interactive
-              ? '<button type="button" data-open-lesson="' + c.id + '" class="open-lesson-btn rounded-full bg-black text-white px-4 py-2 text-[13px] border-0 cursor-pointer hover:opacity-85">Start Free Lessons &rarr;</button>'
-              : '<a href="' + c.url + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full bg-black text-white px-4 py-2 text-[13px] no-underline hover:opacity-85">Open Official Course &rarr;</a>';
-
-            return '<article class="pro-card rounded-3xl bg-white border border-black/10 overflow-hidden flex flex-col justify-between">' +
-              '<div>' +
-              '<div class="h-36 p-5 flex flex-col justify-between text-white relative" style="background:' + brand.bg + ';">' +
-              '<div class="flex items-center justify-between">' +
-              '<div class="flex items-center gap-2.5">' + brand.svg + '<span class="rounded-full bg-white/20 backdrop-blur-sm px-3 py-1 text-[11.5px] font-heading">' + esc(brand.badge) + '</span></div>' +
-              '<span class="rounded-full bg-black/35 px-2.5 py-0.5 text-[11px]">' + esc(c.access) + '</span></div>' +
-              '<div class="text-[11px] uppercase tracking-[0.14em] text-white/80">' + esc(c.tag) + ' &middot; ' + esc(c.level) + ' &middot; ' + esc(c.duration) + '</div></div>' +
-              '<div class="p-5 sm:p-6">' +
-              '<h3 class="font-heading text-[19px] leading-snug text-black mb-2">' + esc(c.title) + '</h3>' +
-              '<p class="text-[13.5px] text-black/65 leading-relaxed mb-0">' + esc(c.summary) + '</p></div></div>' +
-              '<div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-1">' + actionBtn + '</div></article>';
-          }).join('');
-
-          document.querySelectorAll('.prov-btn').forEach(function (b) {
-            b.addEventListener('click', function () { state.provider = b.getAttribute('data-prov'); renderCourses(); });
-          });
-          document.querySelectorAll('.open-lesson-btn').forEach(function (b) {
-            b.addEventListener('click', function () { openLessonModal(b.getAttribute('data-open-lesson'), 0); });
-          });
+          return 'Target Model: ' + model + '\nRole: Senior AI Creator & Strategist.\nTask: Create a ' + state.pbFormat + ' about "' + topic + '".\nTone & Style: ' + tone + '.\n' +
+            (extra ? 'Extra Constraints: ' + extra + '.\n' : '') +
+            '\n' + (rulesByFormat[state.pbFormat] || '') + '\n\nRule: Skip generic intros and filler phrases. Be concrete and immediately usable.';
         }
 
-        document.getElementById('course-search').addEventListener('input', function (e) {
-          state.courseSearch = e.target.value; renderCourses();
+        function renderPromptBuilder() {
+          document.getElementById('pb-formats').innerHTML = PB_FORMATS.map(function (f) {
+            const act = state.pbFormat === f;
+            return '<button type="button" data-pbf="' + esc(f) + '" class="pbf-btn rounded-full px-3.5 py-1.5 text-[12.5px] cursor-pointer border transition-colors ' + (act ? 'bg-black text-white border-black' : 'bg-[#f7f6f2] text-black border-black/15 hover:border-black') + '">' + esc(f) + '</button>';
+          }).join('');
+          document.getElementById('pb-output').textContent = buildPromptText();
+
+          document.querySelectorAll('.pbf-btn').forEach(function (b) {
+            b.addEventListener('click', function () { state.pbFormat = b.getAttribute('data-pbf'); renderPromptBuilder(); });
+          });
+        }
+        ['pb-model', 'pb-tone', 'pb-topic', 'pb-extra'].forEach(function (id) {
+          document.getElementById(id).addEventListener('input', function () { document.getElementById('pb-output').textContent = buildPromptText(); });
+        });
+        document.getElementById('pb-copy-btn').addEventListener('click', function (e) {
+          copySafe(document.getElementById('pb-output').textContent);
+          e.currentTarget.textContent = 'Copied ✓';
+          setTimeout(function () { document.getElementById('pb-copy-btn').textContent = 'Copy Prompt'; }, 1800);
         });
 
-        // Render Trending 2026 AI Websites
-        const siteCats = ['All', 'Vibe Coding', 'Video & Image', 'Research & Agents', 'Audio & Local AI'];
-        function renderWebsites() {
-          document.getElementById('site-cat-filters').innerHTML = siteCats.map(function (cat) {
-            const act = state.siteCat === cat;
-            return '<button type="button" data-scat="' + esc(cat) + '" class="scat-btn rounded-full px-3 py-1 text-[12.5px] cursor-pointer border ' + (act ? 'bg-black text-white border-black' : 'bg-white text-black border-black/15 hover:border-black') + '">' + esc(cat) + '</button>';
-          }).join('');
+        // === TOOL 2: 3-QUESTION AI TOOL FINDER QUIZ ===
+        function renderQuiz() {
+          const box = document.getElementById('quiz-container');
+          const optBtn = function (cls, attr, val, current, label) {
+            const act = current === val;
+            return '<button type="button" data-' + attr + '="' + esc(val) + '" class="' + cls + ' rounded-2xl px-4 py-3 text-[14px] text-left cursor-pointer border transition-colors ' + (act ? 'bg-black text-white border-black' : 'bg-white text-black border-black/15 hover:border-black') + '">' + esc(label) + '</button>';
+          };
 
-          const list = TRENDING_WEBSITES.filter(function (w) { return state.siteCat === 'All' || w.cat === state.siteCat; });
-          document.getElementById('websites-grid').innerHTML = list.map(function (w) {
-            return '<a href="' + w.url + '" target="_blank" rel="noopener noreferrer" class="pro-card no-underline text-black rounded-2xl bg-white border border-black/10 p-5 flex flex-col justify-between">' +
-              '<div><div class="flex items-center justify-between gap-2 mb-2"><span class="text-[10.5px] uppercase tracking-[0.12em] text-black/45">' + esc(w.cat) + '</span><span class="rounded-full bg-black/[0.05] px-2.5 py-0.5 text-[11px] text-black/80">' + esc(w.free) + '</span></div>' +
-              '<div class="font-heading text-[18px] text-black mb-1">' + esc(w.name) + '</div>' +
-              '<p class="text-[13px] text-black/65 leading-relaxed mb-3">' + esc(w.desc) + '</p></div>' +
-              '<span class="text-[12.5px] font-heading underline underline-offset-2">Visit website &rarr;</span></a>';
-          }).join('');
+          let resultHtml = '';
+          if (state.quizGoal && state.quizBudget && state.quizDevice) {
+            const recs = {
+              video: [
+                { name: 'Google Flow + Veo 3.1', why: '50 free credits/day AI video & cinematic B-roll', url: 'https://labs.google/flow' },
+                { name: 'Gemini (Nano Banana)', why: 'Fast free thumbnails & visual frames', url: 'https://gemini.google.com' },
+                { name: 'ElevenLabs / Descript', why: 'Clean voiceovers & text-based video edits', url: 'https://elevenlabs.io' },
+              ],
+              coding: [
+                { name: 'Google Antigravity / AI Studio', why: 'Free AI app building directly in browser (works on mobile too!)', url: 'https://aistudio.google.com' },
+                { name: 'Lovable / Vercel v0', why: 'Prompt-to-deployed React & Tailwind websites', url: 'https://lovable.dev' },
+                { name: 'Cursor / Claude Code', why: 'Fast multi-file AI engineering on laptop', url: 'https://cursor.com' },
+              ],
+              research: [
+                { name: 'Gemini Notebook', why: '100% free source-grounded PDF/YouTube study & audio briefs', url: 'https://notebooklm.google.com' },
+                { name: 'Perplexity', why: 'Real-time cited web research & tech comparisons', url: 'https://perplexity.ai' },
+                { name: 'Consensus', why: 'Instant answers from 200M+ research papers', url: 'https://consensus.app' },
+              ],
+              agents: [
+                { name: 'Gemini Spark / ChatGPT Work', why: 'Built-in 2026 background agents for email, docs & tasks', url: 'https://gemini.google.com' },
+                { name: 'Gumloop', why: 'Visual no-code AI agent & workflow automation', url: 'https://gumloop.com' },
+                { name: 'Ollama (Local AI)', why: '100% free offline private models on laptop', url: 'https://ollama.com' },
+              ],
+            }[state.quizGoal];
 
-          document.querySelectorAll('.scat-btn').forEach(function (b) {
-            b.addEventListener('click', function () { state.siteCat = b.getAttribute('data-scat'); renderWebsites(); });
-          });
-        }
+            const suggestedCourse = state.quizGoal === 'coding' ? 'acl-vibe' : state.quizGoal === 'video' ? 'acl-prompt' : 'acl-2026';
 
-        // Render Prompts & Starter Kits
-        function renderPromptsAndKits() {
-          document.getElementById('prompts-list').innerHTML = PROMPTS.map(function (p) {
-            const cp = state.copiedId === p.id;
-            return '<div class="rounded-2xl bg-[#f7f6f2] border border-black/10 p-4">' +
-              '<div class="flex items-center justify-between gap-2 mb-2"><span class="font-heading text-[15px]">' + esc(p.title) + '</span>' +
-              '<button type="button" data-pid="' + p.id + '" class="copy-p-btn rounded-full px-3 py-1 text-[11.5px] cursor-pointer border ' + (cp ? 'bg-white text-black border-black' : 'bg-black text-white border-black') + '">' + (cp ? 'Copied ✓' : 'Copy') + '</button></div>' +
-              '<pre class="whitespace-pre-wrap break-words text-[12px] font-mono text-black/75 m-0">' + esc(p.text) + '</pre></div>';
-          }).join('');
-
-          document.getElementById('kits-list').innerHTML = KITS.map(function (k) {
-            return '<div class="rounded-2xl bg-[#f7f6f2] border border-black/10 p-3.5 flex items-center justify-between gap-2">' +
-              '<div><div class="font-heading text-[14.5px]">' + esc(k.title) + '</div><div class="text-[11px] font-mono text-black/50">' + esc(k.file) + '</div></div>' +
-              '<button type="button" data-kid="' + k.id + '" class="dl-k-btn rounded-full bg-black text-white px-3.5 py-1 text-[12px] border-0 cursor-pointer shrink-0">Download</button></div>';
-          }).join('');
-
-          document.querySelectorAll('.copy-p-btn').forEach(function (b) {
-            b.addEventListener('click', function () {
-              const p = PROMPTS.find(function (x) { return x.id === b.getAttribute('data-pid'); });
-              if (!p) return;
-              copySafe(p.text); state.copiedId = p.id; renderPromptsAndKits();
-              setTimeout(function () { state.copiedId = null; renderPromptsAndKits(); }, 1800);
-            });
-          });
-          document.querySelectorAll('.dl-k-btn').forEach(function (b) {
-            b.addEventListener('click', function () {
-              const k = KITS.find(function (x) { return x.id === b.getAttribute('data-kid'); });
-              if (!k) return;
-              const blob = new Blob([k.content], { type: 'text/plain;charset=utf-8' });
-              const u = URL.createObjectURL(blob);
-              const a = document.createElement('a'); a.href = u; a.download = k.file;
-              document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(u);
-              b.textContent = 'Saved ✓';
-              setTimeout(function () { b.textContent = 'Download'; }, 1800);
-            });
-          });
-        }
-
-        // Modal (Interactive Free Lessons + A.R.I.A Chat)
-        const mBack = document.getElementById('modal-backdrop');
-        const mKick = document.getElementById('modal-kicker');
-        const mBody = document.getElementById('modal-body');
-        function closeModal() { mBack.classList.add('hidden'); mBack.classList.remove('flex'); }
-        document.getElementById('modal-close').addEventListener('click', closeModal);
-        mBack.addEventListener('click', function (e) { if (e.target === mBack) closeModal(); });
-
-        function openLessonModal(cid, idx) {
-          const course = COURSES.find(function (x) { return x.id === cid; });
-          const lessons = INTERACTIVE_LESSONS[cid];
-          if (!course || !lessons) return;
-          const ls = lessons[idx] || lessons[0];
-          mKick.textContent = 'FREE HINGLISH LESSON · ' + (idx + 1) + ' OF ' + lessons.length;
-          mBody.innerHTML =
-            '<h3 class="font-heading text-[24px] leading-snug mb-3">' + esc(ls.title) + '</h3>' +
-            '<div class="flex flex-wrap gap-1.5 mb-4">' + lessons.map(function (_, i) {
-              return '<button type="button" data-li="' + i + '" class="m-ljump rounded-full px-3 py-1 text-[12px] cursor-pointer border ' + (i === idx ? 'bg-black text-white border-black' : 'bg-white text-black border-black/15') + '">Lesson 0' + (i + 1) + '</button>';
-            }).join('') + '</div>' +
-            '<p class="text-[15px] text-black/80 leading-relaxed mb-4">' + esc(ls.concept) + '</p>' +
-            '<div class="rounded-2xl bg-[#f7f6f2] border border-black/10 p-4 mb-5">' +
-            '<div class="flex items-center justify-between mb-2"><span class="text-[11px] uppercase tracking-[0.12em] text-black/50">Practice Prompt</span>' +
-            '<button id="m-copy-lp" type="button" class="rounded-full bg-black text-white px-3 py-1 text-[11.5px] border-0 cursor-pointer">Copy prompt</button></div>' +
-            '<pre class="whitespace-pre-wrap break-words text-[12.5px] font-mono text-black/85 m-0">' + esc(ls.prompt) + '</pre></div>' +
-            '<div class="flex justify-between">' +
-            (idx > 0 ? '<button id="m-prev-l" type="button" class="rounded-full bg-white text-black border border-black/20 px-4 py-2 text-[13px] cursor-pointer">&larr; Prev</button>' : '<span></span>') +
-            (idx < lessons.length - 1 ? '<button id="m-next-l" type="button" class="rounded-full bg-black text-white px-5 py-2 text-[13px] border-0 cursor-pointer">Next Lesson &rarr;</button>' : '<button id="m-done-l" type="button" class="rounded-full bg-black text-white px-5 py-2 text-[13px] border-0 cursor-pointer">Finish Course ✓</button>') +
-            '</div>';
-          mBack.classList.remove('hidden'); mBack.classList.add('flex');
-
-          mBody.querySelectorAll('.m-ljump').forEach(function (b) { b.addEventListener('click', function () { openLessonModal(cid, parseInt(b.getAttribute('data-li'), 10)); }); });
-          document.getElementById('m-copy-lp').addEventListener('click', function (e) { copySafe(ls.prompt); e.currentTarget.textContent = 'Copied ✓'; });
-          const pb = document.getElementById('m-prev-l'); if (pb) pb.addEventListener('click', function () { openLessonModal(cid, idx - 1); });
-          const nb = document.getElementById('m-next-l'); if (nb) nb.addEventListener('click', function () { openLessonModal(cid, idx + 1); });
-          const db = document.getElementById('m-done-l'); if (db) db.addEventListener('click', closeModal);
-        }
-
-        function openAriaModal() {
-          setMob(false);
-          mKick.textContent = 'A.R.I.A · 2026 AI COURSE & TOOL GUIDE';
-          mBody.innerHTML =
-            '<div class="flex flex-wrap gap-1.5 mb-4">' + ['Google & Microsoft Free Courses', 'Vibe Coding Websites', '2026 New AI Features'].map(function (q) {
-              return '<button type="button" data-aq="' + esc(q) + '" class="aq-btn rounded-full bg-[#f4f3ef] border border-black/15 px-3 py-1 text-[12px] cursor-pointer hover:bg-black hover:text-white">' + esc(q) + '</button>';
-            }).join('') + '</div>' +
-            '<div class="flex flex-col gap-2.5 mb-4 max-h-64 overflow-y-auto">' + state.ariaMsgs.map(function (m) {
-              return '<div class="rounded-2xl p-3.5 text-[14px] ' + (m.sender === 'user' ? 'bg-black text-white self-end max-w-[85%]' : 'bg-[#f4f3ef] text-black') + '">' + esc(m.text) + '</div>';
-            }).join('') + '</div>' +
-            '<form id="aria-m-form" class="flex gap-2"><input id="aria-m-in" type="text" placeholder="Ask A.R.I.A..." class="flex-1 rounded-full border border-black/20 px-4 py-2 text-[14px] focus:outline-none focus:border-black" /><button type="submit" class="rounded-full bg-black text-white px-5 py-2 text-[14px] border-0 cursor-pointer">Ask</button></form>';
-          mBack.classList.remove('hidden'); mBack.classList.add('flex');
-
-          function ask(txt) {
-            const c = txt.trim(); if (!c) return;
-            state.ariaMsgs.push({ sender: 'user', text: c });
-            const q = c.toLowerCase();
-            let ans = 'Start with Google AI Professional Certificate (Vibe Coding) ya AI Creator Lab ke free Hinglish lessons, aur AI Websites section mein Lovable, Antigravity & Google Flow try karo!';
-            if (q.includes('website') || q.includes('vibe') || q.includes('tool')) ans = '2026 ke top free AI websites: Google Antigravity, Lovable (5 credits/day), Vercel v0, Google Flow (50 video credits/day), aur Gemini Notebook!';
-            else if (q.includes('feature') || q.includes('2026')) ans = 'Late 2026 ke sabse bade features: ChatGPT Work (GPT-6), Gemini Spark + Nano Banana + Veo 3.1 (Gemini 4), aur Claude Cowork (Claude 5.5 & Fable 5.2)!';
-            state.ariaMsgs.push({ sender: 'aria', text: ans });
-            openAriaModal();
+            resultHtml = '<div class="mt-6 pt-6 border-t border-black/10">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2 mb-4"><span class="text-[11.5px] uppercase tracking-[0.14em] text-black/55">YOUR RECOMMENDED 2026 STACK (' + esc(state.quizBudget) + ' &middot; ' + esc(state.quizDevice) + ')</span>' +
+              '<button id="quiz-reset" type="button" class="text-[12.5px] underline bg-transparent border-0 cursor-pointer text-black/70 hover:text-black">Reset quiz</button></div>' +
+              '<div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">' + recs.map(function (r) {
+                return '<a href="' + r.url + '" target="_blank" rel="noopener noreferrer" class="no-underline text-black rounded-2xl bg-white border border-black/10 p-4 hover:border-black transition-colors">' +
+                  '<div class="font-heading text-[16px] mb-1">' + esc(r.name) + ' &rarr;</div>' +
+                  '<div class="text-[13px] text-black/65 leading-snug">' + esc(r.why) + '</div></a>';
+              }).join('') + '</div>' +
+              '<button type="button" data-open-lesson-in-hub="' + suggestedCourse + '" class="quiz-course-btn rounded-full bg-black text-white px-5 py-2 text-[13.5px] border-0 cursor-pointer hover:opacity-85">Open Matching Free Course in Folder &rarr;</button></div>';
           }
-          mBody.querySelectorAll('.aq-btn').forEach(function (b) { b.addEventListener('click', function () { ask(b.getAttribute('data-aq')); }); });
-          document.getElementById('aria-m-form').addEventListener('submit', function (e) { e.preventDefault(); ask(document.getElementById('aria-m-in').value); });
+
+          box.innerHTML =
+            '<div class="grid grid-cols-1 md:grid-cols-3 gap-5">' +
+            '<div><div class="text-[11.5px] uppercase tracking-[0.12em] text-black/55 mb-2">1. Main Goal</div><div class="flex flex-col gap-2">' +
+            optBtn('qg-btn', 'qg', 'video', state.quizGoal, 'Reels & Video Creation') +
+            optBtn('qg-btn', 'qg', 'coding', state.quizGoal, 'Websites & App Coding') +
+            optBtn('qg-btn', 'qg', 'research', state.quizGoal, 'Research & Study') +
+            optBtn('qg-btn', 'qg', 'agents', state.quizGoal, 'Agents & Automation') + '</div></div>' +
+            '<div><div class="text-[11.5px] uppercase tracking-[0.12em] text-black/55 mb-2">2. Budget</div><div class="flex flex-col gap-2">' +
+            optBtn('qb-btn', 'qb', '100% Free', state.quizBudget, '₹0 / 100% Free Only') +
+            optBtn('qb-btn', 'qb', 'Freemium / Pro', state.quizBudget, 'Freemium / Paid Pro Plans') + '</div></div>' +
+            '<div><div class="text-[11.5px] uppercase tracking-[0.12em] text-black/55 mb-2">3. Device</div><div class="flex flex-col gap-2">' +
+            optBtn('qd-btn', 'qd', 'Mobile Only', state.quizDevice, 'Mobile Browser Only') +
+            optBtn('qd-btn', 'qd', 'Laptop / PC', state.quizDevice, 'Laptop / Desktop') + '</div></div></div>' + resultHtml;
+
+          box.querySelectorAll('.qg-btn').forEach(function (b) { b.addEventListener('click', function () { state.quizGoal = b.getAttribute('data-qg'); renderQuiz(); }); });
+          box.querySelectorAll('.qb-btn').forEach(function (b) { b.addEventListener('click', function () { state.quizBudget = b.getAttribute('data-qb'); renderQuiz(); }); });
+          box.querySelectorAll('.qd-btn').forEach(function (b) { b.addEventListener('click', function () { state.quizDevice = b.getAttribute('data-qd'); renderQuiz(); }); });
+          const qr = document.getElementById('quiz-reset');
+          if (qr) qr.addEventListener('click', function () { state.quizGoal = null; state.quizBudget = null; state.quizDevice = null; renderQuiz(); });
+          const qc = box.querySelector('.quiz-course-btn');
+          if (qc) qc.addEventListener('click', function () { openHub('courses', { cid: qc.getAttribute('data-open-lesson-in-hub'), idx: 0 }); });
         }
 
-        document.getElementById('nav-aria-btn').addEventListener('click', openAriaModal);
-        document.getElementById('hero-aria-btn').addEventListener('click', openAriaModal);
-        document.getElementById('mob-aria-btn').addEventListener('click', openAriaModal);
+        // === ORGANIZED COURSES FOLDER OVERLAY ===
+        const hubBack = document.getElementById('hub-backdrop');
+        const hubTabs = document.getElementById('hub-tabs');
+        const hubBody = document.getElementById('hub-body');
+
+        function openHub(tab, lessonObj) {
+          setMob(false);
+          state.hubOpen = true;
+          state.hubTab = tab || 'courses';
+          state.hubLesson = lessonObj || null;
+          hubBack.classList.remove('hidden');
+          hubBack.classList.add('flex');
+          renderHub();
+        }
+        function closeHub() {
+          state.hubOpen = false;
+          hubBack.classList.add('hidden');
+          hubBack.classList.remove('flex');
+        }
+        document.getElementById('hub-close').addEventListener('click', closeHub);
+        hubBack.addEventListener('click', function (e) { if (e.target === hubBack) closeHub(); });
+        document.querySelectorAll('.hub-trigger').forEach(function (b) {
+          b.addEventListener('click', function () { openHub(b.getAttribute('data-open-hub')); });
+        });
+
+        function renderHub() {
+          const tabs = [
+            { id: 'courses', label: 'Courses (10)' },
+            { id: 'features', label: '2026 Features' },
+            { id: 'websites', label: 'AI Websites (16)' },
+            { id: 'kits', label: 'Starter Kits' },
+          ];
+          hubTabs.innerHTML = tabs.map(function (t) {
+            const act = state.hubTab === t.id;
+            return '<button type="button" data-htab="' + t.id + '" class="htab-btn rounded-full px-3.5 py-1 text-[12.5px] cursor-pointer border ' + (act ? 'bg-black text-white border-black' : 'bg-white text-black border-black/15 hover:border-black') + '">' + t.label + '</button>';
+          }).join('');
+          hubTabs.querySelectorAll('.htab-btn').forEach(function (b) {
+            b.addEventListener('click', function () { state.hubTab = b.getAttribute('data-htab'); state.hubLesson = null; renderHub(); });
+          });
+
+          if (state.hubTab === 'courses') {
+            if (state.hubLesson && INTERACTIVE_LESSONS[state.hubLesson.cid]) {
+              const cid = state.hubLesson.cid, idx = state.hubLesson.idx;
+              const lessons = INTERACTIVE_LESSONS[cid];
+              const ls = lessons[idx] || lessons[0];
+              hubBody.innerHTML =
+                '<button id="hub-back-courses" type="button" class="mb-4 text-[13px] underline bg-transparent border-0 p-0 cursor-pointer text-black/70 hover:text-black">&larr; Back to all courses</button>' +
+                '<div class="rounded-3xl bg-white border border-black/10 p-6 sm:p-8 max-w-3xl">' +
+                '<div class="text-[11px] uppercase tracking-[0.14em] text-black/50 mb-2">FREE HINGLISH LESSON ' + (idx + 1) + ' OF ' + lessons.length + '</div>' +
+                '<h3 class="font-heading text-[24px] mb-3">' + esc(ls.title) + '</h3>' +
+                '<div class="flex flex-wrap gap-1.5 mb-4">' + lessons.map(function (_, i) {
+                  return '<button type="button" data-hli="' + i + '" class="hli-btn rounded-full px-3 py-1 text-[12px] cursor-pointer border ' + (i === idx ? 'bg-black text-white border-black' : 'bg-white text-black border-black/15') + '">Lesson 0' + (i + 1) + '</button>';
+                }).join('') + '</div>' +
+                '<p class="text-[15px] text-black/80 leading-relaxed mb-4">' + esc(ls.concept) + '</p>' +
+                '<div class="rounded-2xl bg-[#f7f6f2] border border-black/10 p-4 mb-5">' +
+                '<div class="flex items-center justify-between mb-2"><span class="text-[11px] uppercase tracking-[0.12em] text-black/50">Practice Prompt</span><button id="hl-copy" type="button" class="rounded-full bg-black text-white px-3 py-1 text-[11.5px] border-0 cursor-pointer">Copy</button></div>' +
+                '<pre class="whitespace-pre-wrap break-words text-[12.5px] font-mono text-black/85 m-0">' + esc(ls.prompt) + '</pre></div>' +
+                '<div class="flex justify-between">' +
+                (idx > 0 ? '<button id="hl-prev" type="button" class="rounded-full bg-white text-black border border-black/20 px-4 py-2 text-[13px] cursor-pointer">&larr; Prev</button>' : '<span></span>') +
+                (idx < lessons.length - 1 ? '<button id="hl-next" type="button" class="rounded-full bg-black text-white px-5 py-2 text-[13px] border-0 cursor-pointer">Next Lesson &rarr;</button>' : '') +
+                '</div></div>';
+              document.getElementById('hub-back-courses').addEventListener('click', function () { state.hubLesson = null; renderHub(); });
+              hubBody.querySelectorAll('.hli-btn').forEach(function (b) { b.addEventListener('click', function () { state.hubLesson.idx = parseInt(b.getAttribute('data-hli'), 10); renderHub(); }); });
+              document.getElementById('hl-copy').addEventListener('click', function (e) { copySafe(ls.prompt); e.currentTarget.textContent = 'Copied ✓'; });
+              const p = document.getElementById('hl-prev'); if (p) p.addEventListener('click', function () { state.hubLesson.idx = idx - 1; renderHub(); });
+              const n = document.getElementById('hl-next'); if (n) n.addEventListener('click', function () { state.hubLesson.idx = idx + 1; renderHub(); });
+              return;
+            }
+
+            const provs = ['All', 'Google', 'Anthropic', 'OpenAI', 'Microsoft', 'IBM', 'MIT', 'SWAYAM', 'AI Creator Lab'];
+            const filtered = COURSES.filter(function (c) { return state.hubProvider === 'All' || c.provider === state.hubProvider; });
+            hubBody.innerHTML =
+              '<div class="flex flex-wrap gap-1.5 mb-5">' + provs.map(function (p) {
+                const act = state.hubProvider === p;
+                return '<button type="button" data-hp="' + esc(p) + '" class="hp-btn rounded-full px-3 py-1 text-[12.5px] cursor-pointer border ' + (act ? 'bg-black text-white border-black' : 'bg-white text-black border-black/15') + '">' + esc(p) + '</button>';
+              }).join('') + '</div>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">' + filtered.map(function (c) {
+                const br = PROVIDER_LOGOS[c.provider] || PROVIDER_LOGOS['AI Creator Lab'];
+                const cta = c.interactive
+                  ? '<button type="button" data-hl-cid="' + c.id + '" class="hl-open-btn rounded-full bg-black text-white px-4 py-1.5 text-[12.5px] border-0 cursor-pointer hover:opacity-85">Start Free Lessons &rarr;</button>'
+                  : '<a href="' + c.url + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full bg-black text-white px-4 py-1.5 text-[12.5px] no-underline hover:opacity-85">Official Course &rarr;</a>';
+                return '<article class="rounded-2xl bg-white border border-black/10 overflow-hidden flex flex-col justify-between">' +
+                  '<div><div class="h-28 p-4 flex flex-col justify-between text-white" style="background:' + br.bg + ';">' +
+                  '<div class="flex items-center justify-between"><div class="flex items-center gap-2">' + br.svg + '<span class="rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-heading">' + esc(br.badge) + '</span></div><span class="text-[10.5px] bg-black/35 rounded-full px-2 py-0.5">' + esc(c.access) + '</span></div>' +
+                  '<div class="text-[10.5px] uppercase tracking-[0.12em] text-white/80">' + esc(c.level) + ' &middot; ' + esc(c.duration) + '</div></div>' +
+                  '<div class="p-4"><h3 class="font-heading text-[16.5px] leading-snug mb-1.5">' + esc(c.title) + '</h3><p class="text-[13px] text-black/65 m-0">' + esc(c.summary) + '</p></div></div>' +
+                  '<div class="px-4 pb-4">' + cta + '</div></article>';
+              }).join('') + '</div>';
+
+            hubBody.querySelectorAll('.hp-btn').forEach(function (b) { b.addEventListener('click', function () { state.hubProvider = b.getAttribute('data-hp'); renderHub(); }); });
+            hubBody.querySelectorAll('.hl-open-btn').forEach(function (b) { b.addEventListener('click', function () { state.hubLesson = { cid: b.getAttribute('data-hl-cid'), idx: 0 }; renderHub(); }); });
+          } else if (state.hubTab === 'features') {
+            hubBody.innerHTML =
+              '<div class="grid grid-cols-1 md:grid-cols-3 gap-4">' +
+              '<div class="rounded-2xl bg-white border border-black/10 p-5"><span class="rounded-full bg-black text-white px-3 py-0.5 text-[11.5px]">OpenAI &middot; GPT-6</span><h3 class="font-heading text-[20px] mt-3 mb-2">GPT-6 + ChatGPT Work</h3><p class="text-[13.5px] text-black/70">GPT-6 Luna/Sol/Astra, ChatGPT Work cloud machine tasks (1,400+ plugins), Codex &amp; Images 2.0.</p></div>' +
+              '<div class="rounded-2xl bg-white border border-blue-500/30 p-5"><span class="rounded-full bg-blue-600 text-white px-3 py-0.5 text-[11.5px]">Google &middot; Gemini 4</span><h3 class="font-heading text-[20px] mt-3 mb-2">Gemini 4 + Spark + Veo 3.1</h3><p class="text-[13.5px] text-black/70">Gemini 4 Argon/Carbon, Gemini Spark Gmail/Drive background agent, Nano Banana images, Veo 3.1 &amp; Google Flow.</p></div>' +
+              '<div class="rounded-2xl bg-white border border-black/10 p-5"><span class="rounded-full bg-[#D97757] text-white px-3 py-0.5 text-[11.5px]">Anthropic &middot; Claude 5.5</span><h3 class="font-heading text-[20px] mt-3 mb-2">Claude 5.5 + Cowork + Code</h3><p class="text-[13.5px] text-black/70">Opus/Sonnet/Haiku 5.5, Claude Fable 5.2, built-in Claude Cowork file-and-app agent &amp; Claude Code.</p></div></div>';
+          } else if (state.hubTab === 'websites') {
+            hubBody.innerHTML =
+              '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">' + TRENDING_WEBSITES.map(function (w) {
+                return '<a href="' + w.url + '" target="_blank" rel="noopener noreferrer" class="no-underline text-black rounded-2xl bg-white border border-black/10 p-4 hover:border-black transition-colors flex flex-col justify-between">' +
+                  '<div><div class="flex items-center justify-between text-[10.5px] text-black/50 mb-1.5"><span>' + esc(w.cat) + '</span><span>' + esc(w.free) + '</span></div>' +
+                  '<div class="font-heading text-[16px] mb-1">' + esc(w.name) + '</div><p class="text-[12.5px] text-black/65 mb-2">' + esc(w.desc) + '</p></div>' +
+                  '<span class="text-[12px] underline">Visit &rarr;</span></a>';
+              }).join('') + '</div>';
+          } else if (state.hubTab === 'kits') {
+            hubBody.innerHTML =
+              '<div class="grid grid-cols-1 md:grid-cols-3 gap-4">' + KITS.map(function (k) {
+                return '<div class="rounded-2xl bg-white border border-black/10 p-5 flex flex-col justify-between"><div><div class="font-heading text-[17px] mb-1">' + esc(k.title) + '</div><div class="text-[11.5px] font-mono text-black/50 mb-4">' + esc(k.file) + '</div></div>' +
+                  '<button type="button" data-hkid="' + k.id + '" class="hk-dl self-start rounded-full bg-black text-white px-4 py-1.5 text-[12.5px] border-0 cursor-pointer">Download File</button></div>';
+              }).join('') + '</div>';
+            hubBody.querySelectorAll('.hk-dl').forEach(function (b) {
+              b.addEventListener('click', function () {
+                const k = KITS.find(function (x) { return x.id === b.getAttribute('data-hkid'); });
+                if (!k) return;
+                const blob = new Blob([k.content], { type: 'text/plain;charset=utf-8' });
+                const u = URL.createObjectURL(blob);
+                const a = document.createElement('a'); a.href = u; a.download = k.file;
+                document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(u);
+                b.textContent = 'Downloaded ✓';
+              });
+            });
+          }
+        }
 
         // Live FormSubmit Digest & Contact Forms
         function renderForms() {
           document.getElementById('digest-box').innerHTML = state.digestDone
-            ? '<div class="rounded-2xl bg-[#f4f3ef] border border-black/10 p-5 font-heading">Subscribed! Welcome, ' + esc(state.digestName) + '. ✓</div>'
-            : '<form id="dg-form" class="flex flex-col gap-3 max-w-md">' +
-              '<input id="dg-n" type="text" required value="' + esc(state.digestName) + '" placeholder="Your name" class="rounded-xl border border-black/15 px-4 py-2.5 text-[14px]" />' +
-              '<input id="dg-e" type="email" required value="' + esc(state.digestEmail) + '" placeholder="you@domain.com" class="rounded-xl border border-black/15 px-4 py-2.5 text-[14px]" />' +
-              (state.digestErr ? '<p class="text-[12.5px] text-red-700 m-0">' + esc(state.digestErr) + '</p>' : '') +
-              '<button type="submit" ' + (state.digestSending ? 'disabled' : '') + ' class="self-start rounded-full bg-black text-white px-6 py-2.5 text-[14px] border-0 cursor-pointer disabled:opacity-50">' + (state.digestSending ? 'Joining...' : 'Join Free Digest') + '</button></form>';
+            ? '<div class="rounded-2xl bg-[#f4f3ef] p-4 font-heading">Subscribed! Welcome, ' + esc(state.digestName) + '. ✓</div>'
+            : '<form id="dg-form" class="flex flex-col gap-3 max-w-md"><input id="dg-n" type="text" required value="' + esc(state.digestName) + '" placeholder="Your name" class="rounded-xl border border-black/15 px-4 py-2.5 text-[14px]" /><input id="dg-e" type="email" required value="' + esc(state.digestEmail) + '" placeholder="you@domain.com" class="rounded-xl border border-black/15 px-4 py-2.5 text-[14px]" />' + (state.digestErr ? '<p class="text-[12px] text-red-700 m-0">' + esc(state.digestErr) + '</p>' : '') + '<button type="submit" ' + (state.digestSending ? 'disabled' : '') + ' class="self-start rounded-full bg-black text-white px-6 py-2.5 text-[14px] border-0 cursor-pointer">' + (state.digestSending ? 'Joining...' : 'Join Free Digest') + '</button></form>';
 
           document.getElementById('contact-box').innerHTML = state.formDone
-            ? '<div class="rounded-2xl bg-[#f4f3ef] border border-black/10 p-5 font-heading">Message sent to ' + CONTACT_EMAIL + '! ✓</div>'
-            : '<form id="cf-form" class="flex flex-col gap-3 max-w-md">' +
-              '<input id="cf-n" type="text" required value="' + esc(state.formName) + '" placeholder="Your name" class="rounded-xl border border-black/15 px-4 py-2.5 text-[14px]" />' +
-              '<input id="cf-e" type="email" required value="' + esc(state.formEmail) + '" placeholder="you@domain.com" class="rounded-xl border border-black/15 px-4 py-2.5 text-[14px]" />' +
-              '<textarea id="cf-m" rows="3" required placeholder="Your message or idea..." class="rounded-xl border border-black/15 px-4 py-2.5 text-[14px] resize-none">' + esc(state.formMsg) + '</textarea>' +
-              (state.formErr ? '<p class="text-[12.5px] text-red-700 m-0">' + esc(state.formErr) + '</p>' : '') +
-              '<button type="submit" ' + (state.formSending ? 'disabled' : '') + ' class="self-start rounded-full bg-black text-white px-6 py-2.5 text-[14px] border-0 cursor-pointer disabled:opacity-50">' + (state.formSending ? 'Sending...' : 'Send Message') + '</button></form>';
+            ? '<div class="rounded-2xl bg-[#f4f3ef] p-4 font-heading">Sent to ' + CONTACT_EMAIL + '! ✓</div>'
+            : '<form id="cf-form" class="flex flex-col gap-3 max-w-md"><input id="cf-n" type="text" required value="' + esc(state.formName) + '" placeholder="Your name" class="rounded-xl border border-black/15 px-4 py-2.5 text-[14px]" /><input id="cf-e" type="email" required value="' + esc(state.formEmail) + '" placeholder="you@domain.com" class="rounded-xl border border-black/15 px-4 py-2.5 text-[14px]" /><textarea id="cf-m" rows="3" required placeholder="Your message..." class="rounded-xl border border-black/15 px-4 py-2.5 text-[14px] resize-none">' + esc(state.formMsg) + '</textarea>' + (state.formErr ? '<p class="text-[12px] text-red-700 m-0">' + esc(state.formErr) + '</p>' : '') + '<button type="submit" ' + (state.formSending ? 'disabled' : '') + ' class="self-start rounded-full bg-black text-white px-6 py-2.5 text-[14px] border-0 cursor-pointer">' + (state.formSending ? 'Sending...' : 'Send Message') + '</button></form>';
 
           const dgf = document.getElementById('dg-form');
           if (dgf) dgf.addEventListener('submit', function (e) {
@@ -884,9 +739,8 @@
           });
         }
 
-        renderCourses();
-        renderWebsites();
-        renderPromptsAndKits();
+        renderPromptBuilder();
+        renderQuiz();
         renderForms();
       })();
     </script>
