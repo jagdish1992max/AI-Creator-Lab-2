@@ -17,12 +17,12 @@
     <title>AI Creator Lab® — Interactive AI Handbook</title>
     <meta
       name="description"
-      content="AI Creator Lab — Interactive book-style Hinglish AI learning hub with 10 courses, 24 free lessons, A.R.I.A guide, Prompt Vault, and downloadable starter kits."
+      content="AI Creator Lab — Interactive book-style Hinglish AI learning hub with 14 courses, 44 free lessons, A.R.I.A guide, Prompt Vault, and downloadable starter kits."
     />
     <meta property="og:title" content="AI Creator Lab® — Interactive AI Handbook" />
     <meta
       property="og:description"
-      content="Flip through 10 Hinglish AI courses, 24 free interactive lessons, Prompt Vault, and free starter kits."
+      content="Flip through 14 Hinglish AI courses, 44 free interactive lessons, Prompt Vault, and free starter kits."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://jagdish1992max.github.io/AI-Creator-Lab-2/" />
@@ -31,7 +31,7 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="AI Creator Lab® — Interactive AI Handbook" />
-    <meta name="twitter:description" content="10 Hinglish AI courses, 24 free lessons, A.R.I.A guide & 1-click Prompt Vault." />
+    <meta name="twitter:description" content="14 Hinglish AI courses, 44 free lessons, A.R.I.A guide & 1-click Prompt Vault." />
     <meta name="twitter:image" content="https://jagdish1992max.github.io/AI-Creator-Lab-2/og-preview.png" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link
@@ -322,7 +322,7 @@
           },
           {
             id: 'ai-coding-cli', code: 'ACL-03', title: 'Claude Code & Gemini CLI Mastery',
-            category: 'AI Coding & Agents', level: 'Intermediate', duration: '7 hrs', modulesCount: 6, access: 'Pro',
+            category: 'AI Coding & Agents', level: 'Intermediate', duration: '7 hrs', modulesCount: 4, access: 'Free',
             summary: 'Terminal-first AI pair programming: React/Vite apps, Python scripts, debugging, aur Termux/GitHub Actions deployment.',
             tools: ['Claude Code', 'Gemini CLI', 'Vite', 'GitHub Actions'],
             syllabus: ['Setting Up Claude Code & Gemini CLI (Desktop + Termux)', 'Project Context Files, Rules & Reusable Skills', 'Scaffolding Full-Stack React + TypeScript Apps', 'Debugging, Refactoring & Automated Test Loops', 'Cloud Builds with GitHub Actions', 'Capstone: Ship a Production Web App from Terminal'],
@@ -376,6 +376,34 @@
             tools: ['Lyria / AI Music', 'TTS', 'FFmpeg', 'Audacity'],
             syllabus: ['Recording & Enhancing Self-Recorded Voiceovers', 'Natural Hinglish Narration & Podcast Audio', 'Generating Custom Royalty-Free Background Tracks', 'Beat-Synced SFX & Broadcast Loudness (-14 LUFS)'],
           },
+          {
+            id: 'chatgpt-mastery', code: 'ACL-11', title: 'ChatGPT Mastery: GPT, Canvas & Custom GPTs',
+            category: 'AI Tools', level: 'Beginner', duration: '4.5 hrs', modulesCount: 4, access: 'Free',
+            summary: 'ChatGPT ko pro tarike se chalao: Projects, Canvas live editing, Deep Research, Voice Mode, aur Custom GPTs banana.',
+            tools: ['ChatGPT', 'Canvas', 'Custom GPTs', 'Deep Research'],
+            syllabus: ['ChatGPT Projects, Memory & Custom Instructions', 'Canvas Mode for Live Writing & Code Editing', 'Deep Research & Data Analysis Workflows', 'Building Your Own Custom GPTs Without Code'],
+          },
+          {
+            id: 'gemini-mastery', code: 'ACL-12', title: 'Google Gemini Mastery: Gems, Workspace & CLI',
+            category: 'AI Tools', level: 'Beginner', duration: '5 hrs', modulesCount: 4, access: 'Free',
+            summary: 'Google ecosystem ka poora power: Gemini Gems, Gmail/Docs/Drive automation, YouTube analysis, aur NotebookLM workflows.',
+            tools: ['Gemini', 'Gems', 'Google Workspace', 'NotebookLM'],
+            syllabus: ['Gemini Multimodal Power: Video, PDF & Image Analysis', 'Custom Gems for Repeatable Creator Workflows', 'Google Workspace Automation (Gmail, Docs, Sheets)', 'Gemini + NotebookLM Research Stack'],
+          },
+          {
+            id: 'ai-ides-cursor', code: 'ACL-13', title: 'Cursor, Windsurf & AI Code Editors Lab',
+            category: 'AI Coding & Agents', level: 'Intermediate', duration: '5.5 hrs', modulesCount: 4, access: 'Free',
+            summary: 'Modern AI IDEs mein fast shipping: Composer/Agent mode, .cursorrules, multi-file edits, aur live debugging.',
+            tools: ['Cursor', 'Windsurf', 'GitHub Copilot', 'VS Code'],
+            syllabus: ['Setting Up Cursor / Windsurf + Project Rules', 'Multi-File Agent Edits & Tab Autocomplete Tricks', 'Debugging Errors & Reviewing Diffs Like a Senior Dev', 'Shipping Full-Stack Apps with Git & Cloud Deploys'],
+          },
+          {
+            id: 'perplexity-ollama', code: 'ACL-14', title: 'Perplexity, DeepSeek & Local AI (Ollama)',
+            category: 'AI Tools', level: 'Intermediate', duration: '4 hrs', modulesCount: 4, access: 'Free',
+            summary: 'Live cited research with Perplexity, open-source models (DeepSeek, Llama, Qwen), aur offline private AI with Ollama.',
+            tools: ['Perplexity', 'Ollama', 'DeepSeek', 'Llama / Qwen'],
+            syllabus: ['Perplexity Pro Search & Live Cited Tech Research', 'Open-Source Models Explained (DeepSeek, Llama, Qwen)', 'Running Private Offline AI Models with Ollama', 'Building a Zero-Cost Multi-Model Creator Stack'],
+          },
         ];
 
         const FREE_LESSONS = {
@@ -412,6 +440,36 @@
             { title: 'Natural Hinglish TTS Pacing', duration: '6 min', concept: 'Commas, dashes, aur short sentences se AI narration human jaisi lagti hai.', bullets: ['Lambe sentences tod kar punchy lines banao.', 'Phonetic Roman Hinglish use karo.', 'Two-speaker dialogue complex topics ko engaging banata hai.'], practicePrompt: 'Rewrite this paragraph into natural spoken Roman Hinglish optimized for AI voiceover pacing: [PASTE TEXT]', assignment: 'Apne ek technical paragraph ko spoken TTS script mein convert karo.' },
             { title: 'Royalty-Free AI Background Music', duration: '5 min', concept: 'AI music tools se custom instrumental tech/lo-fi beds banao—zero copyright claims.', bullets: ['"Instrumental, no vocals" zaroor likho.', 'Reels ke liye 115–125 BPM, explainers ke liye 85–95 BPM.', 'BGM volume voiceover ke neeche -18dB se -22dB rakho.'], practicePrompt: 'Minimalist modern tech instrumental beat, 118 BPM, warm synth plucks, crisp soft percussion, no vocals, 45 seconds loopable.', assignment: 'Apne channel ke liye 1 signature instrumental track generate karo.' },
             { title: 'Beat-Synced SFX & -14 LUFS Loudness', duration: '6 min', concept: 'Subtle whoosh/click SFX transitions par retention boost karte hain, aur -14 LUFS broadcast clarity deta hai.', bullets: ['Sirf major transitions par soft SFX lagao.', 'YouTube/Instagram ke liye -14 LUFS normalize karo.', 'FFmpeg loudnorm=I=-14:TP=-1.5:LRA=11 use karo.'], practicePrompt: 'Give a single FFmpeg command to mix voiceover.wav + bgm.mp3 (12% volume) and normalize output to -14 LUFS.', assignment: 'Agle Reel ke top 3 transitions par subtle SFX test karo.' },
+          ],
+          'ai-coding-cli': [
+            { title: 'Claude Code & Gemini CLI Setup (Desktop + Termux)', duration: '8 min', concept: 'Browser mein copy-paste karne ke bajay direct terminal se apne poori codebase ko read, edit, aur run karo—laptop ya Android Termux dono par.', bullets: ['Node.js install karke `npm install -g @anthropic-ai/claude-code` ya `@google/gemini-cli` run karo.', 'Project folder ke andar terminal open karke agent launch karo taaki usse full repo context mile.', 'Slash commands (`/init`, `/clear`, `/compact`) se context clean aur fast rakho.'], practicePrompt: 'Run /init on this repository and write a concise CLAUDE.md / GEMINI.md covering tech stack, folder structure, build commands, and coding rules.', assignment: 'Apne ek project folder mein CLAUDE.md ya GEMINI.md context file generate karo.' },
+            { title: 'Context Files, Rules & Custom Skills', duration: '7 min', concept: 'CLAUDE.md aur GEMINI.md tumhare coding agent ki permanent memory hain—ek baar style, Tailwind rules, aur naming conventions likh do toh agent har baar wahi follow karega.', bullets: ['Hard rules short bullets mein likho (e.g., "No unused imports, mobile-first Tailwind, strict TypeScript").', 'Repeated tasks (jaise blog post ya Reel video build) ko custom skills bana kar save karo.', 'Har naye feature ke baad `/clear` karo taaki purani chat token budget na khaye.'], practicePrompt: 'Create a 10-line project rules file for a React + Vite + Tailwind web app that enforces clean responsive UI and zero placeholder code.', assignment: 'Apne project root mein 10-line rules file add karo.' },
+            { title: 'Shipping Full Features & Debugging in Terminal', duration: '9 min', concept: 'Agent ko seedha bada vague task dene ke bajay Plan -> Implement -> Test loop chalao. Error aaye toh poora stack trace paste karo—agent root cause fix karega.', bullets: ['Pehle bolo: "Inspect the codebase and give me a 4-step plan before editing files."', 'Agent ko build/lint command run karne do taaki syntax errors turant catch hon.', 'Git commit har working milestone par karo taaki rollback easy rahe.'], practicePrompt: 'Inspect src/App.tsx, propose a 3-step plan to add keyboard shortcuts and dark mode toggle, wait for my approval, then implement and run npm run build.', assignment: 'Kisi chhote feature ko Plan -> Edit -> Build loop se ship karo.' },
+            { title: 'MCP Servers & GitHub Actions Cloud Builds', duration: '8 min', concept: 'MCP se tumhara CLI agent GitHub, Google Drive, aur web docs se directly baat kar sakta hai—aur GitHub Actions se phone se push karke cloud mein APK ya website build ho jati hai.', bullets: ['Chapter III se `mcp-starter-config.json` download karke local tools connect karo.', 'GitHub Actions YAML workflow har `git push` par automatic build & deploy chalata hai.', 'Termux + GitHub Actions = bina laptop ke full developer pipeline.'], practicePrompt: 'Write a clean GitHub Actions workflow (.github/workflows/deploy.yml) to automatically build a Vite React app and deploy to GitHub Pages on push to main.', assignment: 'Apne repo mein automated deploy workflow test karo.' },
+          ],
+          'chatgpt-mastery': [
+            { title: 'ChatGPT Projects, Memory & Custom Instructions', duration: '7 min', concept: 'ChatGPT ko har baar apna background batana band karo. Projects aur Custom Instructions set karne se har chat tumhare exact Hinglish tone aur niche mein start hoti hai.', bullets: ['Custom Instructions mein apna role, target audience (India/Hinglish), aur preferred length save karo.', 'Har client ya channel ke liye alag **Project** banao aur reference PDFs upload kar do.', 'Memory settings periodically clean rakho taaki purani irrelevant cheezein mix na hon.'], practicePrompt: 'Write concise ChatGPT Custom Instructions (under 150 words) for an Indian AI & tech content creator who wants crisp Roman Hinglish scripts, zero fluff, and practical examples.', assignment: 'ChatGPT Settings -> Personalization mein apni Custom Instructions save karo.' },
+            { title: 'Canvas Mode for Live Writing & Code Editing', duration: '6 min', concept: 'Normal chat mein chhota sa line change karne par poora response regenerate hota hai. **Canvas** mein tum specific paragraph ya code block highlight karke direct edit kar sakte ho.', bullets: ['Prompt mein likho "Open in Canvas" kisi bhi script, blog, ya HTML/React file ke liye.', 'Right-side shortcuts se reading level adjust karo, length trim karo, ya polish pass chalao.', 'Code Canvas mein direct bug fix aur inline comments add kar sakte ho.'], practicePrompt: 'Open in Canvas: Write a 45-second Hinglish YouTube Short script comparing ChatGPT Canvas vs normal chat, with punchy hook and clean CTA.', assignment: 'Canvas mein ek script kholo aur sirf uski 2nd line highlight karke punchier rewrite karo.' },
+            { title: 'Deep Research & Data Analysis Workflows', duration: '7 min', concept: 'Deep Research 10–30 live web sources read karke cited report deta hai—aur Data Analysis (Code Interpreter) CSV/Excel files upload karte hi charts aur insights nikal deta hai.', bullets: ['YouTube analytics CSV ya expense sheet upload karke top trends aur charts generate karwao.', 'Deep Research se pehle 2 clarifying questions ka exact answer do for laser-focused report.', 'Har stat ka clickable source link verify karo before quoting in videos.'], practicePrompt: 'I am uploading my YouTube channel CSV. Find my top 5 highest-retention topics, best posting days, and suggest 5 next video titles based on real patterns.', assignment: 'Apni kisi spreadsheet ya PDF ko upload karke 3 actionable insights nikalo.' },
+            { title: 'Building Your Own Custom GPTs Without Code', duration: '8 min', concept: 'Agar tum ek hi kaam roz karte ho (e.g., Hinglish Reel Hook Writer ya Thumbnail Critic), toh uska apna Custom GPT banao—instructions + sample files upload karo aur 1 click mein reuse karo.', bullets: ['Configure tab mein clear step-by-step Instructions aur 4 Conversation Starters daalo.', 'Knowledge section mein apne 5 best past scripts upload karo as style reference.', 'Link share karke apni team ya community ko bhi use karne de sakte ho.'], practicePrompt: 'Draft the complete Configuration (Name, Description, Step-by-Step Instructions, and 4 Conversation Starters) for a Custom GPT called "Hinglish Reel Script Architect".', assignment: 'Apna pehla Custom GPT (ya Project assistant) create karke 1 real task run karo.' },
+          ],
+          'gemini-mastery': [
+            { title: 'Gemini Multimodal Power: Video, PDF & Image Analysis', duration: '7 min', concept: 'Gemini natively video, audio, lambi PDFs, aur screenshots samajhta hai—bina alag transcription tools ke seedha video upload karke timestamps, hooks, aur critique le sakte ho.', bullets: ['Apni rough Reel video upload karke poochho: "Where does pacing drop and how do I tighten the first 3 seconds?"', '100-page PDFs ya docs upload karke exact page references ke saath summary nikalo.', 'Screenshots se direct UI/bug diagnosis ya design feedback lo.'], practicePrompt: 'Analyze this uploaded video/screenshot: give 3 specific improvements for hook clarity, visual hierarchy, and mobile readability in crisp Roman Hinglish.', assignment: 'Apni ek purani Reel ya website screenshot Gemini mein daal kar 3 concrete fixes lo.' },
+            { title: 'Custom Gems for Repeatable Creator Workflows', duration: '6 min', concept: 'Gemini **Gems** tumhare personalized AI specialists hain—ek Gem Hinglish Scripts ke liye, ek SEO Metadata ke liye, ek Coding Reviewer ke liye.', bullets: ['Gem instructions mein exact Persona + Task + Output Template + Tone rules likho.', 'Apne Google Drive se reference docs directly Gem ke knowledge mein attach kar sakte ho.', 'Ek baar Gem ban gaya toh har naye topic par sirf 1 line likh kar full package pao.'], practicePrompt: 'Write clean Gem instructions for a "YouTube SEO & Publishing Assistant" that takes my rough video topic and outputs Title, Hinglish Description, 8 Hashtags, and 10 SEO keywords.', assignment: 'Gemini mein apna pehla Gem banao aur next video ka metadata generate karo.' },
+            { title: 'Google Workspace Automation (Gmail, Docs, Sheets)', duration: '7 min', concept: 'Gemini directly tumhare Gmail, Google Docs, Sheets, Calendar, aur Drive ke saath kaam karta hai—brand deals track karna, email replies draft karna, aur content calendar update karna seconds mein hota hai.', bullets: ['Gmail mein sponsor/collab threads summarize karke crisp reply drafts banao.', 'Google Sheets mein automatic formulas aur content trackers generate karwao.', 'Google Docs mein structured briefs aur scripts seedha create karo.'], practicePrompt: 'Draft a polite, professional brand collaboration rate-card reply email for a tech creator in India asking for campaign deliverables, timeline, and budget.', assignment: 'Apne ek pending email ya content tracker ko Gemini Workspace workflow se streamline karo.' },
+            { title: 'Gemini + NotebookLM Research Stack', duration: '6 min', concept: 'Deep research ke liye NotebookLM (zero hallucination, strict source grounding) aur creative execution ke liye Gemini ka combo unbeatable hai.', bullets: ['NotebookLM mein 5–10 official blogs/videos daal kar verified facts aur quotes nikalo.', 'Un verified bullets ko Gemini mein laakar high-retention Hinglish script aur visuals banao.', 'Audio Overviews se travel karte waqt complex AI papers sun kar revise karo.'], practicePrompt: 'Take these 5 verified facts from my NotebookLM research and turn them into a 60-second Hinglish explainer script with 3 visual beat cues: [PASTE FACTS]', assignment: 'Ek topic par NotebookLM se 5 facts nikal kar Gemini se uski script banao.' },
+          ],
+          'ai-ides-cursor': [
+            { title: 'Setting Up Cursor / Windsurf + Project Rules', duration: '7 min', concept: 'VS Code ke upar bane AI editors (Cursor, Windsurf, Antigravity) tumhare poore project ko index karte hain—normal autocomplete se 10x faster full-feature building.', bullets: ['Project root mein `.cursorrules` ya rules file add karo so AI consistent code likhe.', '`@Codebase`, `@Files`, aur `@Docs` mentions use karke exact context do.', 'Chhote targeted prompts bade vague prompts se hamesha cleaner diff dete hain.'], practicePrompt: 'Write a clean .cursorrules file for a TypeScript + React + Tailwind project enforcing strict types, small reusable components, and accessible buttons.', assignment: 'Apne AI IDE mein rules file add karke ek component generate karo.' },
+            { title: 'Multi-File Agent Edits & Tab Autocomplete', duration: '8 min', concept: 'Agent / Composer mode ek saath 4–5 files (component + hook + styles + types) update kar sakta hai—tum sirf diff review karke Accept ya Reject karo.', bullets: ['Inline Edit (`Cmd/Ctrl + K`) chhote function fixes ke liye use karo.', 'Agent Mode bade features (e.g., "Add dark mode across Navbar and Cards") ke liye use karo.', 'Tab autocomplete ko accept karne se pehle 2 second logic scan zaroor karo.'], practicePrompt: 'In Agent mode: Create a reusable Toast notification hook and connect it to all copy-to-clipboard buttons across the app without adding external npm packages.', assignment: 'Agent mode mein ek 2-file feature build karke diff line-by-line review karo.' },
+            { title: 'Debugging Errors & Reviewing Diffs', duration: '6 min', concept: 'Error aane par panic mat karo—terminal output ya browser console error seedha AI chat mein bhejo aur bolo "Explain root cause in 2 lines before fixing."', bullets: ['Root cause samajhne se tum khud bhi better developer bante ho.', 'Har fix ke baad `npm run build` ya dev server check karo.', 'Unrelated files mein accidental edits aayein toh git diff se revert kar do.'], practicePrompt: 'Here is my exact console error and relevant component. Explain the root cause in 2 simple Hinglish lines, then give the minimal fix: [PASTE ERROR]', assignment: 'Agli baar koi bug aaye toh "Explain root cause first" prompt use karo.' },
+            { title: 'Shipping Full-Stack Apps with Git & Cloud Deploys', duration: '7 min', concept: 'Localhost par app chalna sirf practice hai—GitHub + Vercel/Netlify/GitHub Pages par live link share karna asli portfolio banata hai.', bullets: ['Har working feature ke baad clean commit message ke saath `git push` karo.', 'API keys kabhi code mein hardcode mat karo—`.env` aur hosting Environment Variables use karo.', 'Live deploy ke baad mobile browser par layout zaroor test karo.'], practicePrompt: 'Give me a 5-point pre-launch checklist (mobile test, meta tags, env variables, console errors, analytics) before deploying my web app.', assignment: 'Apna ek mini project live URL par deploy karke link share karo.' },
+          ],
+          'perplexity-ollama': [
+            { title: 'Perplexity Live Cited Tech Research', duration: '6 min', concept: 'Latest AI launches, pricing updates, aur benchmarks ke liye Perplexity real-time web sources search karke har line ke saath clickable citation deta hai.', bullets: ['Focus modes (Web, Academic, YouTube, Reddit) se exact source type filter karo.', 'Tech reviews banane se pehle specs aur India pricing Perplexity se cross-verify karo.', 'Spaces feature mein apni research threads organize kar sakte ho.'], practicePrompt: 'Compare the latest free tier limits and pricing of Claude, Gemini, and ChatGPT as of this month with direct official source citations.', assignment: 'Apne next video topic par Perplexity se 5 cited facts collect karo.' },
+            { title: 'Open-Source Models Explained (DeepSeek, Llama, Qwen)', duration: '7 min', concept: 'Sirf paid APIs hi nahi—DeepSeek, Meta Llama, aur Qwen jaise open-weights models coding, reasoning, aur Hinglish mein top-tier performance free ya ultra-low cost par dete hain.', bullets: ['Parameter size samjho: 7B–8B laptop/phone friendly, 32B–70B workstation/cloud grade.', 'Coding ke liye Qwen-Coder aur DeepSeek-R1/V3 zabardast value dete hain.', 'Quantized (GGUF Q4_K_M) versions kam RAM mein smoothly chal jaate hain.'], practicePrompt: 'Recommend the best open-source AI model for a laptop with 16GB RAM (no dedicated GPU) for Hinglish writing and Python coding.', assignment: 'Hugging Face ya Ollama library par top 3 trending open models browse karo.' },
+            { title: 'Running Private Offline AI with Ollama', duration: '7 min', concept: 'Ollama se tum bina internet aur bina monthly subscription ke apne laptop par private AI models 1 command mein chala sakte ho.', bullets: ['`ollama.com` se install karo, phir terminal mein `ollama run qwen2.5:7b` ya `ollama run llama3.2` chalao.', '100% private—tumhare client files ya personal notes kabhi cloud par nahi jaate.', 'Open WebUI connect karke ChatGPT jaisa local browser interface mil jata hai.'], practicePrompt: 'Give me exact terminal commands to install Ollama, pull a lightweight 7B coding model, and connect it to a local Open WebUI.', assignment: 'Apne system par Ollama install karke apna pehla offline prompt run karo.' },
+            { title: 'Building a Zero-Cost Multi-Model Creator Stack', duration: '5 min', concept: 'Smart Indian creators ek hi subscription par depend nahi karte—free tiers aur open-source tools ka combo use karke near-zero cost mein agency-grade output nikalte hain.', bullets: ['Research: Perplexity + NotebookLM (Free).', 'Writing & Multimodal: Gemini + ChatGPT Free tiers.', 'Coding & Hosting: Gemini CLI / VS Code + GitHub Pages / Vercel (Free).'], practicePrompt: 'Design a ₹0/month AI Creator Stack for a student in India covering research, scripting, thumbnails, video editing, and web hosting.', assignment: 'Apne zero-cost AI stack ke saare tools bookmark bar ke ek folder mein organize karo!' },
           ],
         };
 
@@ -512,6 +570,12 @@
 
         function ariaReply(query) {
           const q = query.toLowerCase();
+          if (q.includes('chatgpt') || q.includes('gpt') || q.includes('gemini') || q.includes('perplexity') || q.includes('ollama')) {
+            return { text: 'Top AI Tools mastery ke liye ye 3 free interactive courses best hain: ChatGPT Mastery, Google Gemini Mastery, aur Perplexity & Local AI (Ollama)—teeno ke live lessons Chapter I mein ready hain!', rec: ['chatgpt-mastery', 'gemini-mastery', 'perplexity-ollama'] };
+          }
+          if (q.includes('claude') || q.includes('cursor') || q.includes('windsurf') || q.includes('code') || q.includes('cli')) {
+            return { text: 'AI Coding ke liye best stack: Claude Code & Gemini CLI Mastery + Cursor & AI Code Editors Lab + Vibe Coding—teeno 100% Free interactive lessons ke saath live hain!', rec: ['ai-coding-cli', 'ai-ides-cursor', 'vibe-coding'] };
+          }
           if (q.includes('reel') || q.includes('video') || q.includes('short') || q.includes('audio')) {
             return { text: 'Creator track ke liye: AI Video & Reels Lab + Generative Visuals + AI Audio & SFX (Free Lessons live hain!).', rec: ['ai-video-reels', 'generative-visuals', 'ai-audio-sfx'] };
           }
@@ -606,7 +670,7 @@
             '<h2 class="font-heading text-[24px] sm:text-[28px] tracking-tight mb-4">Flip Through the Lab</h2>' +
             '<div class="flex flex-col divide-y divide-black/10 border-y border-black/10 mb-5">' +
             [
-              { s: 1, ch: 'Chapter I', title: '10 AI Courses & 24 Free Hinglish Lessons', pg: '03–04' },
+              { s: 1, ch: 'Chapter I', title: '14 AI Courses & 44 Free Hinglish Lessons', pg: '03–04' },
               { s: 2, ch: 'Chapter II', title: 'Ask A.R.I.A Guide & 1-Click Prompt Vault', pg: '05–06' },
               { s: 3, ch: 'Chapter III', title: 'Reels / YouTube Showcase & Free Starter Kits', pg: '07–08' },
               { s: 4, ch: 'Chapter IV', title: 'Labs, Weekly Digest & Direct Contact', pg: '09–10' },
@@ -812,7 +876,7 @@
 
         // SPREAD 2: CHAPTER II — A.R.I.A CHAT (LEFT) + PROMPT VAULT (RIGHT)
         function renderSpreadAriaPrompts() {
-          const quickGoals = ['AI Reels & Shorts', 'Vibe Coding & Apps', 'MCP & n8n Agents', 'Free Beginner Roadmap'];
+          const quickGoals = ['Claude Code & Cursor', 'ChatGPT & Gemini', 'AI Reels & Shorts', 'MCP & n8n Agents', 'Free Beginner Roadmap'];
           leftContent.innerHTML =
             '<div class="text-[11px] uppercase tracking-[0.16em] text-black/50 mb-1">CHAPTER II &middot; INTERACTIVE GUIDE</div>' +
             '<h2 class="font-heading text-[24px] sm:text-[28px] tracking-tight mb-2">Ask A.R.I.A</h2>' +
