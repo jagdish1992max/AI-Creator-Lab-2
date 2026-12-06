@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Google Tag Manager (GTM-KFMQ5748) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KFMQ5748"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    </script>
+    <!-- End Google Tag Manager -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI Creator Lab® — A.R.I.A &amp; AI Learning Hub</title>
@@ -83,6 +92,9 @@
     </style>
   </head>
   <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KFMQ5748" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <!-- BACKGROUND VIDEO (mouse/touch-scrub controlled) -->
     <video
       id="bg-video"
@@ -884,9 +896,15 @@
         const drawerBody = document.getElementById('drawer-body');
         const closeBtn = document.getElementById('drawer-close-btn');
 
+        function trackEvent(eventName, params) {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push(Object.assign({ event: eventName }, params || {}));
+        }
+
         function openPanel(key) {
           setMobileMenu(false);
           state.activePanel = key;
+          if (key) trackEvent('panel_open', { panel_name: key });
           state.formSubmitted = false;
           if (!key) {
             backdrop.classList.add('hidden');
