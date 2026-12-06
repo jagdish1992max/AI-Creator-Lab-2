@@ -671,9 +671,23 @@
           });
 
           if (state.hubTab === 'courses') {
-            if (state.hubLesson && INTERACTIVE_LESSONS[state.hubLesson.cid]) {
-              const cid = state.hubLesson.cid, idx = state.hubLesson.idx;
-              const lessons = INTERACTIVE_LESSONS[cid];
+            if (state.hubLesson) {
+              const cid = state.hubLesson.cid, idx = state.hubLesson.idx || 0;
+              const courseObj = COURSES.find(function (x) { return x.id === cid; });
+              const lessons = INTERACTIVE_LESSONS[cid] || (courseObj ? [
+                {
+                  title: '1. Course Overview & What You Will Learn (' + courseObj.provider + ')',
+                  concept: courseObj.summary + ' — Ye ' + courseObj.provider + ' ka verified 2026 program hai (' + courseObj.level + ', ' + courseObj.duration + ', ' + courseObj.access + '). Neeche diye gaye Hinglish study prompt se aap is course ke notes aur projects 2x fast complete kar sakte ho.',
+                  prompt: 'Act as my Hinglish AI tutor for "' + courseObj.title + '" by ' + courseObj.provider + '. Give me a 7-day study plan with 30-minute daily milestones and 1 mini-project.',
+                },
+                {
+                  title: '2. Hands-On Practice & Certificate Prep',
+                  concept: 'Sirf videos dekhne ke bajay har module ke baad 1 real mini-project banao aur apna GitHub ya LinkedIn par share karo. Official portal par free audit / badge claim karne ke liye neeche button par click karo.',
+                  prompt: 'Give me 3 real-world portfolio project ideas based on "' + courseObj.title + '" that an Indian student or creator can build from browser in 1 weekend.',
+                },
+              ] : null);
+              if (lessons) {
+
               const ls = lessons[idx] || lessons[0];
               hubBody.innerHTML =
                 '<button id="hub-back-courses" type="button" class="mb-4 text-[13px] underline bg-transparent border-0 p-0 cursor-pointer text-black/70 hover:text-black">&larr; Back to all courses</button>' +
@@ -689,7 +703,7 @@
                 '<pre class="whitespace-pre-wrap break-words text-[12.5px] font-mono text-black/85 m-0">' + esc(ls.prompt) + '</pre></div>' +
                 '<div class="flex justify-between">' +
                 (idx > 0 ? '<button id="hl-prev" type="button" class="rounded-full bg-white text-black border border-black/20 px-4 py-2 text-[13px] cursor-pointer">&larr; Prev</button>' : '<span></span>') +
-                (idx < lessons.length - 1 ? '<button id="hl-next" type="button" class="rounded-full bg-black text-white px-5 py-2 text-[13px] border-0 cursor-pointer">Next Lesson &rarr;</button>' : '') +
+                (idx < lessons.length - 1 ? '<button id="hl-next" type="button" class="rounded-full bg-black text-white px-5 py-2 text-[13px] border-0 cursor-pointer">Next Lesson &rarr;</button>' : (courseObj && courseObj.url ? '<a href="' + courseObj.url + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full bg-black text-white px-5 py-2 text-[13px] no-underline hover:opacity-85">Go to Official ' + esc(courseObj.provider) + ' Course &#8599;</a>' : '')) +
                 '</div></div>';
               document.getElementById('hub-back-courses').addEventListener('click', function () { state.hubLesson = null; renderHub(); });
               hubBody.querySelectorAll('.hli-btn').forEach(function (b) { b.addEventListener('click', function () { state.hubLesson.idx = parseInt(b.getAttribute('data-hli'), 10); renderHub(); }); });
@@ -697,6 +711,7 @@
               const p = document.getElementById('hl-prev'); if (p) p.addEventListener('click', function () { state.hubLesson.idx = idx - 1; renderHub(); });
               const n = document.getElementById('hl-next'); if (n) n.addEventListener('click', function () { state.hubLesson.idx = idx + 1; renderHub(); });
               return;
+              }
             }
 
             const provs = ['All', 'Google', 'Anthropic', 'OpenAI', 'Microsoft', 'IBM', 'MIT', 'SWAYAM', 'AI Creator Lab'];
@@ -709,8 +724,8 @@
               '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">' + filtered.map(function (c) {
                 const br = PROVIDER_LOGOS[c.provider] || PROVIDER_LOGOS['AI Creator Lab'];
                 const cta = c.interactive
-                  ? '<button type="button" data-hl-cid="' + c.id + '" class="hl-open-btn rounded-full bg-black text-white px-4 py-1.5 text-[12.5px] border-0 cursor-pointer hover:opacity-85">Start Free Lessons &rarr;</button>'
-                  : '<a href="' + c.url + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full bg-black text-white px-4 py-1.5 text-[12.5px] no-underline hover:opacity-85">Official Course &rarr;</a>';
+                  ? '<button type="button" data-hl-cid="' + c.id + '" class="hl-open-btn rounded-full bg-black text-white px-4 py-1.5 text-[12.5px] border-0 cursor-pointer hover:opacity-85">Open Free Lessons &rarr;</button>'
+                  : '<div class="flex flex-wrap gap-2"><button type="button" data-hl-cid="' + c.id + '" class="hl-open-btn rounded-full bg-black text-white px-3.5 py-1.5 text-[12.5px] border-0 cursor-pointer hover:opacity-85">Open Course Guide &rarr;</button><a href="' + c.url + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full bg-white text-black border border-black/20 px-3 py-1.5 text-[12px] no-underline hover:border-black">Official Site &#8599;</a></div>';
                 return '<article class="rounded-2xl bg-white border border-black/10 overflow-hidden flex flex-col justify-between">' +
                   '<div><div class="h-28 p-4 flex flex-col justify-between text-white" style="background:' + br.bg + ';">' +
                   '<div class="flex items-center justify-between"><div class="flex items-center gap-2">' + br.svg + '<span class="rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-heading">' + esc(br.badge) + '</span></div><span class="text-[10.5px] bg-black/35 rounded-full px-2 py-0.5">' + esc(c.access) + '</span></div>' +
@@ -799,22 +814,22 @@
           const checks = [
             {
               label: 'Role / Persona',
-              pass: /(act as|you are|role:|expert|strategist|engineer|creator|designer|teacher|reviewer|copywriter)/i.test(low),
+              pass: /\b(act as|you are|role:|expert|strategist|engineer|creator|designer|teacher|reviewer|copywriter)\b/i.test(low),
               tip: 'Add a clear role (e.g., "Act as a senior Hinglish tech creator").',
             },
             {
               label: 'Context & Audience',
-              pass: words >= 9 && /(for|audience|student|creator|india|instagram|youtube|reel|short|website|business|beginner|app)/i.test(low),
+              pass: words >= 9 && /\b(for|audience|student|creator|india|instagram|youtube|reel|short|website|business|beginner|app)\b/i.test(low),
               tip: 'Specify who this is for and which platform/goal it serves.',
             },
             {
               label: 'Output Format',
-              pass: /(bullet|table|json|step|script|list|markdown|hook|code|section|cover|cta|outline)/i.test(low),
+              pass: /\b(bullet|table|json|step|script|list|markdown|hook|code|section|cover|cta|outline)\b/i.test(low),
               tip: 'Define exact structure (bullets, table, 45s script, JSON, or spec).',
             },
             {
               label: 'Constraints & Tone',
-              pass: /(under|words|second|min|hinglish|english|no fluff|zero fluff|avoid|tone|crisp|concise|short|punchy|mobile-first)/i.test(low),
+              pass: /\b(under|words|second|min|hinglish|english|no fluff|zero fluff|avoid|tone|crisp|concise|short|punchy|mobile-first)\b/i.test(low),
               tip: 'Set length, language (Roman Hinglish / English), and anti-fluff rules.',
             },
             {
@@ -829,23 +844,10 @@
           const color = score >= 80 ? 'text-emerald-700' : score >= 60 ? 'text-amber-700' : 'text-red-700';
 
           const cleanTopic = text || 'your topic';
-          const isCode = /(website|app|code|react|html|landing|saas|portfolio)/i.test(low);
+          const isCode = /\b(website|app|code|react|html|landing|saas|portfolio)\b/i.test(low);
           const upgraded = isCode
-            ? 'Role: Senior Frontend Engineer & UI Designer.
-Task: Build a clean, mobile-first solution for: "' + cleanTopic + '".
-Audience & Style: Modern Swiss editorial layout, fast loading, zero clutter, accessible buttons.
-Output Format:
-1. First give a 4-bullet component & user-flow spec.
-2. Then write complete, working, responsive code with zero placeholders.
-Constraints: Mobile-first Tailwind CSS, no broken links, include clear interactive states.'
-            : 'Role: Senior Hinglish AI & Tech Content Strategist.
-Task: Create a high-impact output for: "' + cleanTopic + '".
-Audience & Tone: Indian creators & learners; crisp Roman Hinglish, energetic, zero clichés or filler intros.
-Output Format:
-1. 1 bold opening hook / headline (under 8 words)
-2. 3 concrete, practical points or visual beats with real examples
-3. 1 clear closing CTA or 5-minute action step
-Constraints: Keep it concise, specific, and immediately usable without extra commentary.';
+            ? 'Role: Senior Frontend Engineer & UI Designer.\nTask: Build a clean, mobile-first solution for: "' + cleanTopic + '".\nAudience & Style: Modern Swiss editorial layout, fast loading, zero clutter, accessible buttons.\nOutput Format:\n1. First give a 4-bullet component & user-flow spec.\n2. Then write complete, working, responsive code with zero placeholders.\nConstraints: Mobile-first Tailwind CSS, no broken links, include clear interactive states.'
+            : 'Role: Senior Hinglish AI & Tech Content Strategist.\nTask: Create a high-impact output for: "' + cleanTopic + '".\nAudience & Tone: Indian creators & learners; crisp Roman Hinglish, energetic, zero clichés or filler intros.\nOutput Format:\n1. 1 bold opening hook / headline (under 8 words)\n2. 3 concrete, practical points or visual beats with real examples\n3. 1 clear closing CTA or 5-minute action step\nConstraints: Keep it concise, specific, and immediately usable without extra commentary.';
 
           return { score: score, grade: grade, color: color, checks: checks, upgraded: upgraded };
         }
