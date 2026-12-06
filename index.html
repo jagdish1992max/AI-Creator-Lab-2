@@ -48,6 +48,9 @@
         --font-heading: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Arial, sans-serif;
         --font-body: 'HelveticaNowDisplayW01-Rg', 'Helvetica Neue', Arial, sans-serif;
       }
+      html {
+        scroll-behavior: smooth;
+      }
       html,
       body {
         margin: 0;
@@ -55,8 +58,70 @@
         font-family: var(--font-body);
         background-color: #ecece8;
         color: #000;
-        overflow: hidden;
-        height: 100%;
+        overflow-x: hidden;
+        min-height: 100%;
+      }
+      #bg-video {
+        transition: filter 0.5s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      #bg-video.scrolled {
+        filter: blur(8px) brightness(0.92);
+        transform: scale(1.04);
+      }
+      #top-header {
+        transition: background-color 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease;
+        border-bottom: 1px solid transparent;
+      }
+      #top-header.scrolled {
+        background-color: rgba(236, 236, 232, 0.82);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom-color: rgba(0, 0, 0, 0.08);
+      }
+      #scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 2px;
+        width: 0%;
+        background: #000;
+        z-index: 30;
+        transition: width 0.08s linear;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px) scale(0.985);
+        transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal.in-view {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      .motion-card {
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+      }
+      .motion-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.16);
+      }
+      @keyframes marqueeLeft {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+      .marquee-track {
+        display: flex;
+        width: max-content;
+        animation: marqueeLeft 26s linear infinite;
+      }
+      .marquee-track:hover {
+        animation-play-state: paused;
+      }
+      @keyframes pulseDot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.45; transform: scale(0.85); }
+      }
+      .live-dot {
+        animation: pulseDot 1.8s ease-in-out infinite;
       }
       .font-heading {
         font-family: var(--font-heading);
@@ -116,8 +181,11 @@
       aria-hidden="true"
     ></video>
 
+    <!-- SCROLL PROGRESS HAIRLINE -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
     <!-- NAVBAR (fixed, z-index: 10) -->
-    <header
+    <header id="top-header"
       class="fixed top-0 left-0 right-0 z-10 w-full px-5 sm:px-8 py-4 sm:py-5 flex flex-row justify-between items-center"
     >
       <button
@@ -234,7 +302,161 @@
           </div>
         </div>
       </div>
+
+      <!-- Bottom Motion HUD: Video Scrub Timeline + Scroll Cue -->
+      <div class="hidden sm:flex items-center justify-between absolute bottom-6 left-8 right-8 z-10 text-[11px] uppercase tracking-[0.14em] text-black/65 pointer-events-none select-none">
+        <div class="flex items-center gap-3">
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-black live-dot"></span>
+          <span>Move / Scroll to Scrub Video</span>
+          <div class="w-24 h-[2px] bg-black/15 rounded-full overflow-hidden">
+            <div id="video-hud-bar" class="h-full bg-black w-0 transition-all duration-150"></div>
+          </div>
+          <span id="video-hud-pct" class="font-mono text-[10.5px]">00%</span>
+        </div>
+        <a href="#motion-chapters" class="pointer-events-auto text-black/75 hover:text-black no-underline flex items-center gap-1.5 transition-opacity">
+          <span>Scroll to Explore</span>
+          <span>&darr;</span>
+        </a>
+      </div>
     </main>
+
+    <!-- MOTION EDITORIAL CHAPTERS (scroll-driven reveal over frosted backdrop) -->
+    <div id="motion-chapters" class="relative z-[2] bg-[#ecece8]/90 backdrop-blur-xl border-t border-black/10">
+      <!-- CHAPTER 01: KINETIC AI STACK MARQUEE -->
+      <section class="py-5 border-b border-black/10 overflow-hidden bg-black text-white select-none">
+        <div class="marquee-track text-[13px] sm:text-[15px] tracking-[0.14em] uppercase">
+          <span class="px-6">AI Creator Lab&reg; &#10035;&#65038;</span>
+          <span class="px-6 text-white/65">10 Hinglish AI Courses</span>
+          <span class="px-6">Claude Code &amp; Gemini CLI &#10035;&#65038;</span>
+          <span class="px-6 text-white/65">9:16 Reels Motion Pipelines</span>
+          <span class="px-6">MCP &amp; AI Agents &#10035;&#65038;</span>
+          <span class="px-6 text-white/65">1-Click Prompt Vault</span>
+          <span class="px-6">Free n8n Starter Kits &#10035;&#65038;</span>
+          <span class="px-6 text-white/65">Vibe Coding</span>
+          <span class="px-6">AI Creator Lab&reg; &#10035;&#65038;</span>
+          <span class="px-6 text-white/65">10 Hinglish AI Courses</span>
+          <span class="px-6">Claude Code &amp; Gemini CLI &#10035;&#65038;</span>
+          <span class="px-6 text-white/65">9:16 Reels Motion Pipelines</span>
+          <span class="px-6">MCP &amp; AI Agents &#10035;&#65038;</span>
+          <span class="px-6 text-white/65">1-Click Prompt Vault</span>
+          <span class="px-6">Free n8n Starter Kits &#10035;&#65038;</span>
+          <span class="px-6 text-white/65">Vibe Coding</span>
+        </div>
+      </section>
+
+      <!-- CHAPTER 02: FEATURED COURSES MOTION BENTO -->
+      <section class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="text-[11px] uppercase tracking-[0.16em] text-black/50 mb-2">01 / LEARNING LAB</div>
+            <h2 class="font-heading text-[32px] sm:text-[46px] tracking-tight leading-[1.06] text-black m-0">
+              Learn AI the practical way.<br />Zero hype, 100% Hinglish.
+            </h2>
+          </div>
+          <button type="button" data-panel="courses" class="nav-trigger self-start md:self-auto rounded-full bg-black text-white px-5 py-2.5 text-[14px] border-0 cursor-pointer hover:opacity-85 transition-opacity">
+            Explore all 10 courses &rarr;
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          <!-- Featured Free Lesson Card 1 -->
+          <div class="reveal motion-card rounded-3xl bg-white/90 border border-black/10 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.12em] text-black/50 mb-4">
+                <span>ACL-01 &middot; FREE</span>
+                <span class="inline-flex items-center gap-1.5 text-black"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 live-dot"></span>Live Lessons</span>
+              </div>
+              <h3 class="font-heading text-[22px] text-black leading-snug mb-2">AI Fundamentals &amp; LLM Mastery</h3>
+              <p class="text-[14px] text-black/65 leading-relaxed mb-5">Tokens, context windows, Gemini vs Claude workflows, aur NotebookLM study systems—6 interactive Hinglish lessons.</p>
+            </div>
+            <button type="button" data-quick-lesson="ai-fundamentals" class="quick-lesson-trigger self-start rounded-full bg-black text-white px-4 py-2 text-[13px] border-0 cursor-pointer hover:opacity-85 transition-opacity">
+              Start Free Lesson &rarr;
+            </button>
+          </div>
+
+          <!-- Featured Free Lesson Card 2 -->
+          <div class="reveal motion-card rounded-3xl bg-white/90 border border-black/10 p-6 flex flex-col justify-between" style="transition-delay: 80ms;">
+            <div>
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.12em] text-black/50 mb-4">
+                <span>ACL-08 &middot; FREE</span>
+                <span class="inline-flex items-center gap-1.5 text-black"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 live-dot"></span>Live Lessons</span>
+              </div>
+              <h3 class="font-heading text-[22px] text-black leading-snug mb-2">Vibe Coding: Idea to Live Product</h3>
+              <p class="text-[14px] text-black/65 leading-relaxed mb-5">Rough idea se live website, SEO, aur GA4 tracking tak—bina heavy coding ke real apps ship karna seekho.</p>
+            </div>
+            <button type="button" data-quick-lesson="vibe-coding" class="quick-lesson-trigger self-start rounded-full bg-black text-white px-4 py-2 text-[13px] border-0 cursor-pointer hover:opacity-85 transition-opacity">
+              Start Free Lesson &rarr;
+            </button>
+          </div>
+
+          <!-- Featured Dark Obsidian A.R.I.A Card -->
+          <div class="reveal motion-card rounded-3xl bg-[#0e0e11] text-white border border-white/10 p-6 flex flex-col justify-between" style="transition-delay: 160ms;">
+            <div>
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.12em] text-white/55 mb-4">
+                <span>INTERACTIVE GUIDE</span>
+                <span class="inline-flex items-center gap-1.5 text-amber-400"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 live-dot"></span>A.R.I.A Online</span>
+              </div>
+              <h3 class="font-heading text-[22px] text-white leading-snug mb-2">Confused where to start? Ask A.R.I.A.</h3>
+              <p class="text-[14px] text-white/70 leading-relaxed mb-5">Reels, Vibe Coding, ya n8n Agents—apna goal batao aur 5 seconds mein personalized course roadmap paao.</p>
+            </div>
+            <button type="button" data-panel="aria" class="nav-trigger self-start rounded-full bg-white text-black px-4 py-2 text-[13px] border-0 cursor-pointer hover:opacity-85 transition-opacity">
+              Launch A.R.I.A &rarr;
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 03: PROMPT VAULT & STARTER KITS MOTION BAND -->
+      <section class="max-w-6xl mx-auto px-5 sm:px-8 pb-16 sm:pb-24">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="reveal motion-card rounded-3xl bg-white/90 border border-black/10 p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="text-[11px] uppercase tracking-[0.16em] text-black/50 mb-2">02 / PROMPT VAULT</div>
+              <h3 class="font-heading text-[26px] sm:text-[32px] tracking-tight leading-tight mb-3">1-Click Hinglish Prompts</h3>
+              <p class="text-[14.5px] text-black/70 leading-relaxed mb-6">0.35s Reel hooks, YouTube review scripts, Claude Code specs, aur MCP server blueprints—copy karo aur turant run karo.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-panel="prompts" class="nav-trigger rounded-full bg-black text-white px-5 py-2 text-[13.5px] border-0 cursor-pointer hover:opacity-85">Open Prompt Vault &rarr;</button>
+              <button type="button" data-panel="videos" class="nav-trigger rounded-full bg-transparent text-black border border-black/20 px-4 py-2 text-[13.5px] hover:border-black cursor-pointer">Watch Showcase</button>
+            </div>
+          </div>
+
+          <div class="reveal motion-card rounded-3xl bg-white/90 border border-black/10 p-7 sm:p-8 flex flex-col justify-between" style="transition-delay: 100ms;">
+            <div>
+              <div class="text-[11px] uppercase tracking-[0.16em] text-black/50 mb-2">03 / FREE STARTER KITS</div>
+              <h3 class="font-heading text-[26px] sm:text-[32px] tracking-tight leading-tight mb-3">Downloadable AI Templates</h3>
+              <p class="text-[14.5px] text-black/70 leading-relaxed mb-6">Prompt Cheat Sheet (.md), MCP Server Config (.json), n8n Daily AI News workflow, aur 9:16 Reels production checklist.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-panel="resources" class="nav-trigger rounded-full bg-black text-white px-5 py-2 text-[13.5px] border-0 cursor-pointer hover:opacity-85">Download Free Kits &rarr;</button>
+              <button type="button" data-panel="community" class="nav-trigger rounded-full bg-transparent text-black border border-black/20 px-4 py-2 text-[13.5px] hover:border-black cursor-pointer">Join Digest</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 04: KINETIC EDITORIAL FOOTER -->
+      <footer class="border-t border-black/10 bg-[#0e0e11] text-white">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+          <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-8 pb-10 border-b border-white/10">
+            <div>
+              <div class="text-[11px] uppercase tracking-[0.16em] text-white/45 mb-3">BUILT BY JD BUTIYA &middot; MUMBAI</div>
+              <div class="font-heading text-[38px] sm:text-[64px] tracking-tight leading-none">
+                AI Creator Lab&reg; &#10035;&#65038;
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" data-panel="contact" class="nav-trigger rounded-full bg-white text-black px-5 py-2.5 text-[14px] border-0 cursor-pointer hover:opacity-85">Get in touch</button>
+              <a href="https://youtube.com/@jdreviewmobile" target="_blank" rel="noopener noreferrer" class="rounded-full bg-transparent text-white border border-white/25 px-5 py-2.5 text-[14px] no-underline hover:bg-white hover:text-black transition-colors">YouTube @jdreviewmobile</a>
+            </div>
+          </div>
+          <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[13px] text-white/55">
+            <span>Jdbutiya@gmail.com</span>
+            <span>Free Hinglish AI Courses &middot; Prompt Vault &middot; Starter Kits</span>
+          </div>
+        </div>
+      </footer>
+    </div>
 
     <!-- SLIDE-OVER DRAWER CONTAINER -->
     <div id="drawer-backdrop" class="fixed inset-0 z-20 hidden justify-end bg-black/25 backdrop-blur-[2px]">
@@ -1739,6 +1961,62 @@
                 '<p class="text-[14px] text-black/70 leading-relaxed m-0">' + esc(it.summary) + '</p></div>';
             }).join('') + '</div>';
         }
+
+        // 7. Motion Engine: Scroll progress, Navbar glass morph, Video HUD & Scroll Reveals
+        const topHeader = document.getElementById('top-header');
+        const scrollBar = document.getElementById('scroll-progress');
+        const hudBar = document.getElementById('video-hud-bar');
+        const hudPct = document.getElementById('video-hud-pct');
+
+        function updateVideoHud() {
+          if (!video || !Number.isFinite(video.duration) || video.duration <= 0) return;
+          const pct = Math.max(0, Math.min(100, Math.round((targetTime / video.duration) * 100)));
+          if (hudBar) hudBar.style.width = pct + '%';
+          if (hudPct) hudPct.textContent = (pct < 10 ? '0' : '') + pct + '%';
+        }
+
+        const origTriggerSeek = triggerSeek;
+        video.addEventListener('timeupdate', updateVideoHud);
+
+        window.addEventListener('scroll', function () {
+          const y = window.scrollY || window.pageYOffset || 0;
+          const docH = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+          const ratio = Math.max(0, Math.min(1, y / docH));
+          if (scrollBar) scrollBar.style.width = (ratio * 100).toFixed(1) + '%';
+          const pastHero = y > window.innerHeight * 0.35;
+          if (topHeader) topHeader.classList.toggle('scrolled', pastHero);
+          if (video) {
+            video.classList.toggle('scrolled', pastHero);
+            if (Number.isFinite(video.duration) && video.duration > 0) {
+              targetTime = ratio * video.duration;
+              origTriggerSeek();
+              updateVideoHud();
+            }
+          }
+        }, { passive: true });
+
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+              }
+            });
+          }, { threshold: 0.12 });
+          document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+        } else {
+          document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in-view'); });
+        }
+
+        document.querySelectorAll('.quick-lesson-trigger').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const cid = btn.getAttribute('data-quick-lesson');
+            if (!state.enrolledIds.includes(cid)) state.enrolledIds.push(cid);
+            state.activeLesson = { courseId: cid, index: 0 };
+            state.copiedLessonPrompt = false;
+            openPanel('courses');
+          });
+        });
       })();
     </script>
   </body>
