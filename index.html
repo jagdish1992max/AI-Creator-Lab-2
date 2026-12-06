@@ -1,15 +1,17 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google Tag Manager (GTM-KFMQ5748) -->
+    <!-- Google Analytics (GA4: G-8BZ8YLY00G) + Google Tag Manager (GTM-KFMQ5748) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8BZ8YLY00G"></script>
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KFMQ5748"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+      gtag('config', 'G-8BZ8YLY00G');
       window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
     </script>
-    <!-- End Google Tag Manager -->
+    <!-- End Google Analytics & Tag Manager -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI Creator Lab® — A.R.I.A &amp; AI Learning Hub</title>
@@ -899,6 +901,9 @@
         function trackEvent(eventName, params) {
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push(Object.assign({ event: eventName }, params || {}));
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', eventName, params || {});
+          }
         }
 
         function openPanel(key) {
