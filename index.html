@@ -25,6 +25,15 @@
       content="Practical Hinglish AI courses, Prompt Vault, AI tools, and creator automation workflows."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jagdish1992max.github.io/AI-Creator-Lab-2/" />
+    <meta property="og:image" content="https://jagdish1992max.github.io/AI-Creator-Lab-2/og-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Creator Lab® — Free Hinglish AI Courses" />
+    <meta name="twitter:description" content="10 Hinglish AI courses, A.R.I.A course guide, 1-click Prompt Vault & free starter kits." />
+    <meta name="twitter:image" content="https://jagdish1992max.github.io/AI-Creator-Lab-2/og-preview.png" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link
       rel="stylesheet"
       href="https://db.onlinewebfonts.com/c/5ac3fe7c6abd2f62067f266d89671492?family=HelveticaNowDisplay-Medium"
@@ -671,6 +680,133 @@
           },
         };
 
+        const FREE_LESSONS = {
+          'ai-fundamentals': [
+            {
+              title: 'How LLMs Think: Tokens, Context Windows & Reasoning',
+              duration: '8 min read',
+              concept: 'LLM koi magic brain nahi hai—ye agla sabse accurate token (word/sub-word) predict karta hai. Jitna clean aur structured tumhara context window hoga, utna sharp output milega.',
+              bullets: [
+                '1 token lagbhag 0.75 English words ke barabar hota hai; Hinglish mein thode zyada tokens lagte hain.',
+                'Context window model ki short-term memory hai—purani irrelevant chats clear rakhne se hallucination kam hota hai.',
+                'Complex kaam ke liye step-by-step reasoning prompts best kaam karte hain.',
+              ],
+              practicePrompt: 'Explain how LLM tokens and context windows work in 4 simple Hinglish bullets using a WhatsApp chat memory analogy.',
+              assignment: 'Apne favorite AI model (Gemini ya Claude) mein upar wala prompt paste karo aur check karo ki analogy kitni clear hai.',
+            },
+            {
+              title: 'Choosing the Right Model for Writing, Coding & Vision',
+              duration: '7 min read',
+              concept: 'Har model har kaam mein #1 nahi hota. Smart creators task ke hisaab se model switch karte hain instead of ek hi chat mein sab kuch karne ke.',
+              bullets: [
+                'Long research, video/PDF analysis & huge context: Gemini best kaam karta hai.',
+                'Clean UI code, refactoring & natural writing tone: Claude standout hai.',
+                'Fast daily brainstorming & quick drafts: koi bhi fast flash/mini model time bachata hai.',
+              ],
+              practicePrompt: 'I am building a Hinglish YouTube channel about AI tools. Compare how I should split tasks between Gemini, Claude, and NotebookLM in a 3-row table.',
+              assignment: 'Apne weekly creator tasks ki 5-item list banao aur har task ke aage 1 primary AI tool assign karo.',
+            },
+            {
+              title: 'Research & Study Systems with NotebookLM',
+              duration: '6 min read',
+              concept: 'Normal chat models kabhi-kabhi facts invent kar dete hain. NotebookLM sirf tumhare uploaded PDFs, docs, aur YouTube links se grounded answers deta hai.',
+              bullets: [
+                'Ek topic ke 5–10 best articles aur YouTube videos ek notebook mein daalo.',
+                'Har answer ke saath exact source citation milta hai—zero guesswork.',
+                'Audio Overview feature se lambe docs ko 5-minute podcast mein sun sakte ho.',
+              ],
+              practicePrompt: 'From my uploaded sources only, extract the top 5 contrarian insights and 3 hook ideas for a 45-second Hinglish Reel.',
+              assignment: 'NotebookLM par "AI Creator Research" naam se ek notebook banao aur 3 AI articles add karo.',
+            },
+            {
+              title: 'Fact-Checking, Hallucination Control & Citations',
+              duration: '6 min read',
+              concept: 'Tech creator ke liye trust sabse bada asset hai. AI se output lene ke baad 30-second verification habit tumhe galat specs bolne se bachati hai.',
+              bullets: [
+                'Prompt mein hamesha likho: "If you are unsure about any date or price, say Unknown."',
+                'Official docs, pricing pages, aur live web search se numbers cross-check karo.',
+                'Critique pass chalao: AI se hi apne pichle answer ki galtiyan dhundhwao.',
+              ],
+              practicePrompt: 'Review this script draft and list every factual claim (prices, dates, limits) that I must manually verify before recording: [PASTE DRAFT]',
+              assignment: 'Apni pichli kisi script par ye verification prompt run karo.',
+            },
+            {
+              title: 'Building Your Personal AI Daily Stack',
+              duration: '5 min read',
+              concept: '50 tools bookmark karne se output nahi badhta—sirf 4 core tools (Research, Scripting, Visuals/Video, Coding) ko daily habit banao.',
+              bullets: [
+                'Morning 15 min: Trend scan + 1 content angle lock.',
+                'Afternoon 30 min: Script + Hook + Visual/Demo capture.',
+                'Evening 15 min: Polish metadata, thumbnail text & publish.',
+              ],
+              practicePrompt: 'Design a realistic 60-minute daily AI creator routine for a solo creator working from phone + laptop in India.',
+              assignment: 'Apna 4-tool core stack notes mein lock karo aur baaki noisy tabs close kar do.',
+            },
+            {
+              title: 'Capstone: Personal Knowledge Workflow Setup',
+              duration: '10 min build',
+              concept: 'Is final module mein tum apna reusable AI workspace set karoge—ek folder jahan tumhare best prompts, scripts, aur checklist ek jagah rahein.',
+              bullets: [
+                'Resources tab se Prompt Cheat Sheet aur Reels Checklist download karo.',
+                'Apna 1-paragraph "Creator Bio & Tone" system prompt save kar lo.',
+                'Har naye project par wahi tone prompt reuse karo for consistent brand voice.',
+              ],
+              practicePrompt: 'Act as my AI Creator Lab co-pilot. My style is Roman Hinglish, crisp, zero-fluff, and practical. Save this tone for all replies in this chat.',
+              assignment: 'Apna personal tone prompt likh kar Prompt Vault ke saath save karo aur pehla post ship karo!',
+            },
+          ],
+          'vibe-coding': [
+            {
+              title: 'Turning Rough Ideas into Clear Product Specs',
+              duration: '7 min read',
+              concept: 'Vibe coding mein 80% success prompt ki clarity se aati hai. Seedha "website bana do" bolne ke bajay 5-line spec likhne se agency-level output milta hai.',
+              bullets: [
+                'Target user aur 1 main problem clearly define karo.',
+                'Exact visual vibe batao (e.g., Swiss minimal black & white, mobile-first, zero clutter).',
+                'Interactive controls list karo: kaunsa button kya karega.',
+              ],
+              practicePrompt: 'Before writing any code, turn this rough idea into a 1-page frontend spec (layout, state, mobile behavior, edge cases): [INSERT IDEA]',
+              assignment: 'Apne ek app/tool idea ka 5-line spec likho aur AI se refine karwao.',
+            },
+            {
+              title: 'Prompting Clean UI/UX Instead of Generic Templates',
+              duration: '8 min read',
+              concept: 'Generic AI websites isliye boring lagti hain kyunki unmein typography, spacing, aur contrast specify nahi hota. Exact font aur layout rules do.',
+              bullets: [
+                '2 fonts max (1 heading, 1 body) + 1 accent color lock karo.',
+                'Har card mein generous padding aur crisp 1px borders rakho.',
+                'Mobile screen par pehle check karo—koi horizontal scroll nahi hona chahiye.',
+              ],
+              practicePrompt: 'Upgrade this HTML/Tailwind layout to a clean Swiss editorial aesthetic: tighter typography hierarchy, subtle borders, smooth hover transitions, and mobile-first spacing.',
+              assignment: 'Apni kisi landing page par ye UI polish pass apply karo.',
+            },
+            {
+              title: 'Adding Interactive State, Forms & Local Storage',
+              duration: '8 min read',
+              concept: 'Static page ko real product banane ke liye working filters, search, progress saving, aur real form submissions (FormSubmit/Web3Forms) zaroori hain.',
+              bullets: [
+                'Har button aur tab ko real state se jodo—zero dead links.',
+                'Bina backend ke real emails receive karne ke liye FormSubmit AJAX use karo.',
+                'Important user data ko try/catch ke saath localStorage mein save karo.',
+              ],
+              practicePrompt: 'Add live search filtering, category pills, and a FormSubmit AJAX contact form with loading and error states to my single-file index.html.',
+              assignment: 'Apne test page par ek live FormSubmit form connect karke apne Gmail par test message bhejo.',
+            },
+            {
+              title: 'Custom Domains, SEO & Free Cloud Hosting',
+              duration: '7 min read',
+              concept: 'Code likhna sirf half journey hai—usko live URL par deploy karna, Google Search Console mein index karwana, aur GA4 lagana usse real product banata hai.',
+              bullets: [
+                'Static HTML sites ke liye GitHub Pages ya Netlify Drop 100% free aur instant hai.',
+                'sitemap.xml, robots.txt, aur 1200x630 OG image har launch mein include karo.',
+                'GA4 Measurement ID lagakar realtime visitors aur top clicks track karo.',
+              ],
+              practicePrompt: 'Generate a clean sitemap.xml, robots.txt, and Open Graph meta tags for my live GitHub Pages site at [INSERT URL].',
+              assignment: 'Apna live URL Google Search Console aur GA4 Realtime dono par verify karo!',
+            },
+          ],
+        };
+
         const ARIA_QUICK_GOALS = [
           'I want to make AI Reels & YouTube Shorts',
           'I want to build websites & apps with AI coding',
@@ -686,6 +822,8 @@
           selectedLevel: 'All',
           courseSearch: '',
           expandedCourseId: null,
+          activeLesson: null,
+          copiedLessonPrompt: false,
           enrolledIds: ['ai-fundamentals'],
           completedModules: {},
           ariaMessages: [
@@ -911,6 +1049,7 @@
           state.activePanel = key;
           if (key) trackEvent('panel_open', { panel_name: key });
           state.formSubmitted = false;
+          if (key !== 'courses') state.activeLesson = null;
           if (!key) {
             backdrop.classList.add('hidden');
             backdrop.classList.remove('flex');
@@ -1020,6 +1159,80 @@
         }
 
         function renderCourses() {
+          if (state.activeLesson && FREE_LESSONS[state.activeLesson.courseId]) {
+            const cId = state.activeLesson.courseId;
+            const lIdx = state.activeLesson.index;
+            const course = COURSES.find(function (x) { return x.id === cId; });
+            const lessons = FREE_LESSONS[cId];
+            const lesson = lessons[lIdx] || lessons[0];
+            const modKey = cId + ':' + lIdx;
+            const isDone = Boolean(state.completedModules[modKey]);
+            const doneCount = lessons.filter(function (_, i) { return state.completedModules[cId + ':' + i]; }).length;
+            const pct = Math.round((doneCount / lessons.length) * 100);
+
+            const navPills = lessons.map(function (ls, i) {
+              const active = i === lIdx;
+              const doneMark = state.completedModules[cId + ':' + i] ? ' ✓' : '';
+              return '<button type="button" data-lidx="' + i + '" class="lesson-jump-btn rounded-full px-3 py-1 text-[12px] cursor-pointer border ' + (active ? 'bg-black text-white border-black' : 'bg-white text-black border-black/15 hover:border-black') + '">0' + (i + 1) + doneMark + '</button>';
+            }).join('');
+
+            drawerBody.innerHTML =
+              '<button id="back-to-courses" type="button" class="mb-4 inline-flex items-center text-[13px] text-black/65 hover:text-black underline underline-offset-2 bg-transparent border-0 p-0 cursor-pointer">&larr; Back to all courses</button>' +
+              '<div class="text-[11px] uppercase tracking-[0.12em] text-black/50 mb-1">' + esc(course.code) + ' &middot; FREE LESSON ' + (lIdx + 1) + ' OF ' + lessons.length + ' &middot; ' + esc(lesson.duration) + '</div>' +
+              '<h2 class="font-heading text-[24px] sm:text-[28px] tracking-tight leading-tight mb-2">' + esc(lesson.title) + '</h2>' +
+              '<div class="flex items-center justify-between text-[12px] text-black/60 mb-1.5"><span>Course progress: ' + doneCount + '/' + lessons.length + ' lessons</span><span>' + pct + '%</span></div>' +
+              '<div class="w-full h-1.5 rounded-full bg-black/10 overflow-hidden mb-4"><div class="h-full bg-black transition-all duration-300" style="width:' + pct + '%"></div></div>' +
+              '<div class="flex flex-wrap gap-1.5 mb-5">' + navPills + '</div>' +
+              '<div class="rounded-2xl border border-black/12 bg-black/[0.02] p-5 mb-4">' +
+              '<div class="text-[11px] uppercase tracking-[0.12em] text-black/50 mb-1.5">CORE CONCEPT</div>' +
+              '<p class="text-[15px] text-black leading-relaxed mb-4">' + esc(lesson.concept) + '</p>' +
+              '<div class="text-[11px] uppercase tracking-[0.12em] text-black/50 mb-1.5">KEY TAKEAWAYS</div>' +
+              '<ul class="list-disc list-inside space-y-1.5 text-[14px] text-black/80 m-0 p-0">' + lesson.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></div>' +
+              '<div class="rounded-2xl border border-black/12 bg-white p-4 sm:p-5 mb-4">' +
+              '<div class="flex items-center justify-between gap-2 mb-2"><span class="text-[11px] uppercase tracking-[0.12em] text-black/50">PRACTICE PROMPT</span>' +
+              '<button id="copy-lesson-prompt" type="button" class="rounded-full px-3 py-1 text-[12px] cursor-pointer border ' + (state.copiedLessonPrompt ? 'bg-white text-black border-black' : 'bg-black text-white border-black hover:opacity-85') + '">' + (state.copiedLessonPrompt ? 'Copied ✓' : 'Copy prompt') + '</button></div>' +
+              '<pre class="whitespace-pre-wrap break-words rounded-xl bg-black/[0.03] border border-black/10 p-3 text-[12.5px] leading-relaxed text-black/85 font-mono m-0">' + esc(lesson.practicePrompt) + '</pre></div>' +
+              '<div class="rounded-2xl border border-black/12 bg-black/[0.03] p-4 mb-5"><div class="text-[11px] uppercase tracking-[0.12em] text-black/50 mb-1">5-MIN ACTION TASK</div><p class="text-[13.5px] text-black/80 m-0">' + esc(lesson.assignment) + '</p></div>' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<button id="toggle-lesson-done" type="button" class="rounded-full px-4 py-2 text-[13px] cursor-pointer border ' + (isDone ? 'bg-white text-black border-black' : 'bg-black text-white border-black hover:opacity-85') + '">' + (isDone ? 'Completed ✓' : 'Mark Lesson Complete') + '</button>' +
+              '<div class="flex items-center gap-2">' +
+              (lIdx > 0 ? '<button id="prev-lesson-btn" type="button" class="rounded-full px-3.5 py-2 text-[13px] bg-white text-black border border-black/15 hover:border-black cursor-pointer">&larr; Prev</button>' : '') +
+              (lIdx < lessons.length - 1 ? '<button id="next-lesson-btn" type="button" class="rounded-full px-4 py-2 text-[13px] bg-black text-white border-0 cursor-pointer hover:opacity-85">Next Lesson &rarr;</button>' : '') +
+              '</div></div>';
+
+            document.getElementById('back-to-courses').addEventListener('click', function () {
+              state.activeLesson = null;
+              state.copiedLessonPrompt = false;
+              renderCourses();
+            });
+            drawerBody.querySelectorAll('.lesson-jump-btn').forEach(function (b) {
+              b.addEventListener('click', function () {
+                state.activeLesson.index = parseInt(b.getAttribute('data-lidx'), 10);
+                state.copiedLessonPrompt = false;
+                renderCourses();
+              });
+            });
+            document.getElementById('copy-lesson-prompt').addEventListener('click', function () {
+              copyTextSafe(lesson.practicePrompt);
+              state.copiedLessonPrompt = true;
+              renderCourses();
+              window.setTimeout(function () {
+                state.copiedLessonPrompt = false;
+                if (state.activePanel === 'courses' && state.activeLesson) renderCourses();
+              }, 2000);
+            });
+            document.getElementById('toggle-lesson-done').addEventListener('click', function () {
+              state.completedModules[modKey] = !state.completedModules[modKey];
+              if (!state.enrolledIds.includes(cId)) state.enrolledIds.push(cId);
+              trackEvent('lesson_complete', { course_id: cId, lesson_index: lIdx + 1 });
+              renderCourses();
+            });
+            const prevBtn = document.getElementById('prev-lesson-btn');
+            if (prevBtn) prevBtn.addEventListener('click', function () { state.activeLesson.index = lIdx - 1; state.copiedLessonPrompt = false; renderCourses(); });
+            const nextBtn = document.getElementById('next-lesson-btn');
+            if (nextBtn) nextBtn.addEventListener('click', function () { state.activeLesson.index = lIdx + 1; state.copiedLessonPrompt = false; renderCourses(); });
+            return;
+          }
           const tabBtn = function (id, label) {
             const active = state.coursesTab === id;
             return '<button type="button" data-ctab="' + id + '" class="ctab-btn rounded-full px-4 py-1.5 text-[13px] sm:text-[14px] transition-colors cursor-pointer border ' + (active ? 'bg-black text-white border-black' : 'bg-white text-black border-black/15 hover:bg-black/5') + '">' + label + '</button>';
@@ -1066,6 +1279,7 @@
                     '<div class="flex flex-wrap items-center gap-1.5 mb-3.5"><span class="text-[12px] text-black/55 mr-1">' + c.modulesCount + ' modules &middot; ' + esc(c.duration) + ' &middot; ' + esc(c.language) + '</span>' + toolsHtml + '</div>' +
                     '<div class="flex flex-wrap items-center gap-2">' +
                     '<button type="button" data-enroll-id="' + esc(c.id) + '" class="enroll-btn rounded-full px-4 py-1.5 text-[13px] cursor-pointer border ' + (enr ? 'bg-white text-black border-black' : 'bg-black text-white border-black hover:opacity-85') + '">' + (enr ? 'Enrolled ✓' : 'Enroll now') + '</button>' +
+                    (FREE_LESSONS[c.id] ? '<button type="button" data-lesson-cid="' + esc(c.id) + '" class="start-lesson-btn rounded-full px-4 py-1.5 text-[13px] bg-white text-black border border-black hover:bg-black hover:text-white transition-colors cursor-pointer">Start Free Lesson &rarr;</button>' : '') +
                     '<button type="button" data-syl-id="' + esc(c.id) + '" class="syl-btn rounded-full px-4 py-1.5 text-[13px] bg-transparent text-black border border-black/15 hover:border-black cursor-pointer">' + (exp ? 'Hide syllabus' : 'View syllabus') + '</button>' +
                     '</div>' + sylHtml + '</div>';
                 }).join('') + '</div>';
@@ -1151,6 +1365,16 @@
               const idx = state.enrolledIds.indexOf(id);
               if (idx >= 0) state.enrolledIds.splice(idx, 1);
               else state.enrolledIds.push(id);
+              renderCourses();
+            });
+          });
+          drawerBody.querySelectorAll('.start-lesson-btn').forEach(function (b) {
+            b.addEventListener('click', function () {
+              const cid = b.getAttribute('data-lesson-cid');
+              if (!state.enrolledIds.includes(cid)) state.enrolledIds.push(cid);
+              state.activeLesson = { courseId: cid, index: 0 };
+              state.copiedLessonPrompt = false;
+              trackEvent('lesson_start', { course_id: cid });
               renderCourses();
             });
           });
